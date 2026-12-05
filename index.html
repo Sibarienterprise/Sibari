@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sibari Foundation</title>
+<meta name="description" content="Sibari Foundation">
+<script>
+window.__resources = {
+  "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "./vendor/react.production.min.js",
+  "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./vendor/react-dom.production.min.js"
+};
+</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
+<script src="./image-slot.js"></script>
+<style>
+html,body{margin:0;background:#FCFBF8;color:#0D2B2E;font-family:'Figtree',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+a{color:#0E7F88;text-decoration:underline;text-underline-offset:3px}
+a:hover{color:#0A4F55}
+input,select,textarea,button{font-family:inherit}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<sc-if value="{{ showAnnouncement }}" hint-placeholder-val="{{ true }}">
+<div style="background:#0A4F55;color:#FFFFFF;padding:10px clamp(20px,5vw,56px);display:flex;justify-content:center;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:15px;text-align:center">
+<span>{{ t.announce }}</span>
+<button onClick="{{ goSignup }}" style="background:none;border:none;color:#F3C77A;font-weight:600;font-size:15px;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px">{{ t.announceCta }}</button>
+</div>
+</sc-if>
+
+<header style="position:sticky;top:0;z-index:30;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid #E3E6E2">
+<div style="max-width:1200px;margin:0 auto;height:72px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;gap:24px">
+<button onClick="{{ goHome }}" style="background:none;border:none;padding:0;cursor:pointer;display:flex;flex-shrink:0" aria-label="Sibari Foundation">
+<dc-import name="SibariLogo" layout="horizontal" background="#FFFFFF" mark-height="{{ 40 }}" hint-size="150px,40px"></dc-import>
+</button>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+<nav style="display:flex;align-items:center;gap:2px;margin:0 auto">
+<sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
+<button onClick="{{ item.go }}" style="position:relative;background:{{ item.bg }};border:none;border-radius:8px;padding:9px 13px;font-size:15px;font-weight:500;white-space:nowrap;color:{{ item.color }};cursor:pointer" style-hover="background:#F1F5F4;color:#0E7F88">{{ item.label }}</button>
+</sc-for>
+</nav>
+<div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+<div style="display:flex;align-items:center;gap:2px;font-size:13px;font-weight:600" aria-label="Language">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+<button onClick="{{ l.pick }}" title="{{ l.name }}" style="border:none;background:none;padding:6px 7px;font-weight:600;font-size:13px;letter-spacing:0.02em;cursor:pointer;color:{{ l.fg }};text-decoration:{{ l.deco }};text-underline-offset:5px;text-decoration-thickness:2px">{{ l.label }}</button>
+</sc-for>
+</div>
+<span style="width:1px;height:24px;background:#E3E6E2"></span>
+<button onClick="{{ goSupport }}" style="background:#0E7F88;color:#FFFFFF;border:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap" style-hover="background:#0A4F55">{{ t.sponsorBtn }}</button>
+</div>
+</sc-if>
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ toggleMenu }}" aria-label="Menu" aria-expanded="{{ menuOpen }}" style="margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid #E3E6E2;background:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+<span style="display:block;width:18px;height:2px;border-radius:2px;background:#0D2B2E;transition:transform 200ms ease;transform:{{ bar1 }}"></span>
+<span style="display:block;width:18px;height:2px;border-radius:2px;background:#0D2B2E;transition:opacity 200ms ease;opacity:{{ bar2 }}"></span>
+<span style="display:block;width:18px;height:2px;border-radius:2px;background:#0D2B2E;transition:transform 200ms ease;transform:{{ bar3 }}"></span>
+</button>
+</sc-if>
+</div>
+<sc-if value="{{ mobileMenu }}" hint-placeholder-val="{{ false }}">
+<div style="border-top:1px solid #E3E6E2;background:#FFFFFF;padding:12px clamp(16px,4vw,48px) 20px;display:flex;flex-direction:column;gap:4px;box-shadow:0 12px 24px rgba(13,43,46,0.08)">
+<sc-for list="{{ navItems }}" as="item" hint-placeholder-count="5">
+<button onClick="{{ item.go }}" style="text-align:left;background:{{ item.bg }};border:none;border-radius:10px;padding:14px 12px;font-size:17px;font-weight:500;color:{{ item.color }};cursor:pointer">{{ item.label }}</button>
+</sc-for>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:16px;border-top:1px solid #E3E6E2;flex-wrap:wrap">
+<div style="display:flex;gap:2px;background:#F1F3F0;padding:3px;border-radius:10px">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+<button onClick="{{ l.pick }}" style="border:none;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;background:{{ l.bg }};color:{{ l.fg }};box-shadow:{{ l.shadow }}">{{ l.label }}</button>
+</sc-for>
+</div>
+<button onClick="{{ goSupport }}" style="background:#0E7F88;color:#FFFFFF;border:none;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap">{{ t.sponsorBtn }}</button>
+</div>
+</div>
+</sc-if>
+</header>
+
+<main style="flex:1">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Home">
+<section style="max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+<div style="display:flex;flex-direction:column;gap:22px">
+<span style="font-size:15px;font-weight:500;color:#B8750F">Sibari Foundation · Noord, Aruba</span>
+<h1 style="font-weight:500;font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-0.02em;margin:0;text-wrap:balance">{{ t.heroTitle }}</h1>
+<p style="font-size:clamp(17px,1.4vw,19px);line-height:1.6;margin:0;max-width:34em;color:#3A4A4C;text-wrap:pretty">{{ t.heroText }}</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+<button onClick="{{ goSignup }}" style="background:#0E7F88;color:#FFFFFF;border:none;padding:14px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer" style-hover="background:#0A4F55">{{ t.heroCta1 }}</button>
+<button onClick="{{ goSupport }}" style="background:#FFFFFF;color:#0D2B2E;border:1px solid #CBD3D0;padding:14px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer" style-hover="border-color:#0E7F88;color:#0E7F88">{{ t.heroCta2 }}</button>
+</div>
+</div>
+<div style="position:relative;aspect-ratio:4/3;width:100%;border-radius:16px;overflow:hidden;background:#EEF0EC">
+<sc-for list="{{ heroSlides }}" as="s" hint-placeholder-count="0">
+<div role="img" aria-label="{{ s.caption }}" style="position:absolute;inset:0;background-image:{{ s.bg }};background-size:cover;background-position:center;opacity:{{ s.opacity }};transition:opacity 900ms ease"></div>
+</sc-for>
+<div style="position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.94);padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;color:#0D2B2E;pointer-events:none"><span style="width:8px;height:8px;border-radius:50%;background:{{ heroDot }}"></span>{{ heroCaption }}</div>
+<div style="position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px">
+<button onClick="{{ heroPrev }}" aria-label="Previous photo" style="width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,0.94);color:#0D2B2E;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#FFFFFF">‹</button>
+<button onClick="{{ heroNext }}" aria-label="Next photo" style="width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,0.94);color:#0D2B2E;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#FFFFFF">›</button>
+</div>
+<div style="position:absolute;left:0;right:0;top:14px;display:flex;justify-content:center;gap:6px">
+<sc-for list="{{ heroDots }}" as="d" hint-placeholder-count="5">
+<button onClick="{{ d.go }}" aria-label="{{ d.label }}" style="height:6px;width:{{ d.w }};border-radius:999px;border:none;padding:0;cursor:pointer;background:{{ d.bg }};transition:width 300ms ease"></button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background:#EEF5F4">
+<div style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,5vw,56px);display:flex;flex-direction:column;gap:clamp(32px,4vw,48px)">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+<div style="position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#DDE8E6">
+<image-slot id="v3-ih-main" shape="rect" src="assets/students-table-full.jpeg" placeholder="Students doing homework"></image-slot>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<span style="align-self:flex-start;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#0A4F55;background:#FFFFFF;padding:6px 12px;border-radius:999px"><span style="width:8px;height:8px;border-radius:50%;background:#2DB37A"></span>{{ t.statusNow }}</span>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 style="font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1.12;letter-spacing:-0.02em;margin:0">Impulso Hubenil</h2>
+<span style="font-size:18px;color:#B8750F;font-weight:500">{{ t.ihSub }}</span>
+</div>
+<p style="font-size:17px;line-height:1.6;margin:0;color:#3A4A4C;text-wrap:pretty">{{ t.ihText }}</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+<sc-for list="{{ ihFacts }}" as="f" hint-placeholder-count="3">
+<div style="background:#FFFFFF;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:13px;color:#5C6B6D">{{ f.k }}</span>
+<span style="font-size:16px;font-weight:600;line-height:1.3">{{ f.v }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px clamp(32px,5vw,64px);align-items:start">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:15px;font-weight:600">{{ t.includesTitle }}</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 20px">
+<sc-for list="{{ ihIncludes }}" as="i" hint-placeholder-count="6">
+<div style="display:flex;gap:10px;align-items:baseline;font-size:16px;line-height:1.45"><span style="color:#0E7F88">✓</span><span>{{ i }}</span></div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-self:end">
+<button onClick="{{ goSignup }}" style="background:#0E7F88;color:#FFFFFF;border:none;padding:13px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer" style-hover="background:#0A4F55">{{ t.enroll }}</button>
+<a href="https://wa.me/2975608648" style="background:#FFFFFF;color:#0D2B2E;border:1px solid #CBD3D0;padding:12px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;text-decoration:none">{{ t.callUs }}</a>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<span style="font-size:15px;font-weight:600">{{ t.galleryTitle }}</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px">
+<div style="position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-g5" shape="rect" src="assets/students-table-full.jpeg" placeholder="Homework time"></image-slot></div>
+<div style="position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-g6" shape="rect" src="assets/students-soccer-1.jpeg" placeholder="Football"></image-slot></div>
+<div style="position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-g7" shape="rect" src="assets/students-huddle.jpeg" placeholder="Working together"></image-slot></div>
+<div style="position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-g2" shape="rect" src="assets/students-mat.jpeg" placeholder="Free time"></image-slot></div>
+<div style="position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-g3" shape="rect" src="assets/students-icecream-1.jpeg" placeholder="Outing"></image-slot></div>
+<div style="position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-g8" shape="rect" src="assets/students-soccer-2.jpeg" placeholder="Football"></image-slot></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,5vw,56px);display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="font-weight:500;font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-0.02em;margin:0">{{ t.projectsTitle }}</h2>
+<p style="font-size:17px;line-height:1.55;margin:0;color:#3A4A4C;max-width:40em">{{ t.projectsIntro }}</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px">
+<sc-for list="{{ projectCards }}" as="c" hint-placeholder-count="4">
+<button onClick="{{ c.go }}" style="text-align:left;background:#FFFFFF;border:1px solid #E3E6E2;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;color:#0D2B2E" style-hover="border-color:#0E7F88">
+<div style="position:relative;aspect-ratio:1/1;background:#FFFFFF;border-bottom:1px solid #E3E6E2;width:100%"><image-slot id="{{ c.slot }}" shape="rect" fit="{{ c.fit }}" src="{{ c.src }}" placeholder="{{ c.name }}"></image-slot></div>
+<div style="padding:20px;display:flex;flex-direction:column;gap:8px;flex:1">
+<span style="align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:{{ c.statusBg }};color:{{ c.statusFg }}">{{ c.status }}</span>
+<span style="font-size:20px;font-weight:500;line-height:1.2">{{ c.name }}</span>
+<span style="font-size:15px;line-height:1.45;color:#5C6B6D">{{ c.sub }}</span>
+</div>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="border-top:1px solid #E3E6E2;border-bottom:1px solid #E3E6E2;background:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+<div style="position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#EEF0EC">
+<image-slot id="v3-ricky" shape="rect" src="assets/ricky-hoek.jpg" placeholder="Ricky Hoek"></image-slot>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<blockquote style="margin:0;font-weight:400;font-size:clamp(22px,2.4vw,30px);line-height:1.4;letter-spacing:-0.01em;text-wrap:pretty">“{{ t.quote }}”</blockquote>
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-weight:600;font-size:17px">Ricky Hoek</span>
+<span style="font-size:15px;color:#5C6B6D">{{ t.founderRole }}</span>
+</div>
+<button onClick="{{ goAbout }}" style="align-self:flex-start;background:none;border:none;white-space:nowrap;color:#0E7F88;font-weight:600;font-size:16px;padding:0;cursor:pointer">{{ t.aboutLink }} →</button>
+</div>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,5vw,56px) 0">
+<div style="background:#0A4F55;color:#FFFFFF;border-radius:20px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px 48px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="font-weight:500;font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-0.02em;margin:0;text-wrap:balance">{{ t.sponsorBandTitle }}</h2>
+<p style="font-size:17px;line-height:1.6;margin:0;color:#D3E6E6;text-wrap:pretty">{{ t.sponsorBandText }}</p>
+</div>
+<button onClick="{{ goSupport }}" style="justify-self:start;background:#F3C77A;color:#0D2B2E;border:none;padding:14px 22px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer" style-hover="background:#F7D69A">{{ t.heroCta2 }}</button>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="font-weight:500;font-size:clamp(26px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0">{{ t.visitTitle }}</h2>
+<p style="font-size:17px;line-height:1.55;margin:0;color:#3A4A4C">{{ t.visitText }}</p>
+<p style="font-size:17px;line-height:1.55;margin:0;color:#3A4A4C">{{ t.phoneLabel }}: <a href="https://wa.me/2975608648" style="font-weight:600">560-8648</a></p>
+<button onClick="{{ goContact }}" style="align-self:flex-start;background:none;border:none;white-space:nowrap;color:#0E7F88;font-weight:600;font-size:16px;padding:0;cursor:pointer">{{ t.directions }} →</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<h2 style="font-weight:500;font-size:clamp(26px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0">{{ t.partnersTitle }}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+<div style="height:76px;border:1px solid #E3E6E2;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#FFFFFF;text-align:center;padding:6px">
+<span style="font-size:15px;font-weight:600;color:#8A6A2A">Colours of our Heart</span>
+<span style="font-size:12px;color:#5C6B6D">by Wilga Zibel</span>
+</div>
+<sc-for list="{{ partnerSlots }}" as="pt" hint-placeholder-count="2">
+<div style="height:76px;border:1px dashed #CBD3D0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#7D8A8B;text-align:center;padding:6px">{{ pt }}</div>
+</sc-for>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProjects }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Projects">
+<section style="max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,5vw,56px) 0;display:flex;flex-direction:column;gap:18px">
+<span style="font-size:15px;font-weight:500;color:#B8750F">{{ t.projectsTitle }}</span>
+<h1 style="font-weight:500;font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-0.02em;margin:0;text-wrap:balance">{{ t.progTitle }}</h1>
+<p style="font-size:clamp(17px,1.4vw,19px);line-height:1.6;margin:0;max-width:40em;color:#3A4A4C;text-wrap:pretty">{{ t.projectsIntro }}</p>
+</section>
+<sc-for list="{{ programs }}" as="p" hint-placeholder-count="3">
+<section style="max-width:1200px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(20px,5vw,56px) 0">
+<div style="background:#FFFFFF;border:1px solid #E3E6E2;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+<div style="position:relative;min-height:340px;background:#FFFFFF"><image-slot id="{{ p.slot }}" shape="rect" fit="{{ p.fit }}" src="{{ p.src }}" placeholder="{{ p.name }}"></image-slot></div>
+<div style="padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:18px">
+<span style="align-self:flex-start;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:{{ p.statusBg }};color:{{ p.statusFg }}"><span style="width:7px;height:7px;border-radius:50%;background:{{ p.dot }}"></span>{{ p.status }}</span>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 style="font-weight:500;font-size:clamp(28px,3vw,38px);line-height:1.12;letter-spacing:-0.02em;margin:0">{{ p.name }}</h2>
+<span style="font-size:17px;color:#B8750F;font-weight:500">{{ p.sub }}</span>
+</div>
+<p style="font-size:17px;line-height:1.6;margin:0;color:#3A4A4C;text-wrap:pretty">{{ p.desc }}</p>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="3">
+<div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid #E3E6E2;font-size:16px;line-height:1.45">
+<span style="color:#5C6B6D">{{ f.k }}</span><span style="font-weight:500">{{ f.v }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:15px;font-weight:600">{{ p.incTitle }}</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px">
+<sc-for list="{{ p.includes }}" as="i" hint-placeholder-count="4">
+<div style="display:flex;gap:10px;align-items:baseline;font-size:16px;line-height:1.45"><span style="color:#0E7F88">✓</span><span>{{ i }}</span></div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+<button onClick="{{ p.signUp }}" style="background:#0E7F88;color:#FFFFFF;border:none;padding:12px 18px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:15px;cursor:pointer" style-hover="background:#0A4F55">{{ p.cta }}</button>
+<a href="https://wa.me/2975608648" style="background:#FFFFFF;color:#0D2B2E;border:1px solid #CBD3D0;padding:11px 18px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:15px;text-decoration:none">{{ t.callUs }}</a>
+</div>
+</div>
+</div>
+</section>
+</sc-for>
+
+<section style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(20px,5vw,56px) 0;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.2;margin:0">{{ t.momsGalleryTitle }}</h2>
+<p style="font-size:17px;line-height:1.55;margin:0;color:#3A4A4C;max-width:40em">{{ t.momsGalleryText }}</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px">
+<div style="position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-m1" shape="rect" src="assets/moms-health-talk.jpeg" placeholder="Health talk"></image-slot></div>
+<div style="position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-m2" shape="rect" src="assets/moms-hair-2.jpeg" placeholder="Hair workshop"></image-slot></div>
+<div style="position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-m3" shape="rect" src="assets/moms-makeup.jpeg" placeholder="Make-up workshop"></image-slot></div>
+<div style="position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-m4" shape="rect" src="assets/moms-workshop.jpeg" placeholder="Workshop"></image-slot></div>
+<div style="position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-m5" shape="rect" src="assets/moms-hair-1.jpeg" placeholder="Hair workshop"></image-slot></div>
+<div style="position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-m6" shape="rect" src="assets/moms-drawing.jpeg" placeholder="Group session"></image-slot></div>
+</div>
+<div style="position:relative;aspect-ratio:4/3;max-width:560px;border-radius:12px;overflow:hidden;background:#DDE8E6"><image-slot id="v3-m7" shape="rect" src="assets/moms-beauty-group.jpeg" placeholder="Workshop participants"></image-slot></div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(20px,5vw,56px) 0">
+<div style="background:#FBF3E4;border-radius:16px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;align-items:center">
+<div style="background:#FFFFFF;border-radius:14px;aspect-ratio:1/1;max-width:300px;width:100%;justify-self:center;display:flex;align-items:center;justify-content:center;padding:20px">
+<img src="assets/sibari-cafe-logo.jpeg" alt="Sibari Café" style="width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<span style="align-self:flex-start;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:#FFFFFF;color:#8A5A0B">{{ t.statusFuture }}</span>
+<h2 style="font-weight:500;font-size:clamp(28px,3vw,38px);line-height:1.12;letter-spacing:-0.02em;margin:0">Sibari Café</h2>
+<p style="font-size:17px;line-height:1.6;margin:0;color:#3A4A4C;text-wrap:pretty">{{ t.cafeText }}</p>
+<button onClick="{{ goSupport }}" style="align-self:flex-start;background:#0E7F88;color:#FFFFFF;border:none;padding:12px 18px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:15px;cursor:pointer" style-hover="background:#0A4F55">{{ t.cafeCta }}</button>
+</div>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(20px,5vw,56px) clamp(56px,7vw,96px)">
+<div style="background:#EEF5F4;border-radius:16px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="font-weight:500;font-size:clamp(26px,2.8vw,34px);line-height:1.15;letter-spacing:-0.02em;margin:0">{{ t.signupTitle }}</h2>
+<p style="font-size:17px;line-height:1.55;margin:0;color:#3A4A4C">{{ t.signupText }}</p>
+</div>
+<div style="background:#FFFFFF;border-radius:14px;padding:clamp(20px,3vw,32px)">
+<sc-if value="{{ signupSent }}" hint-placeholder-val="{{ false }}">
+<div style="background:#EEF5F4;border-radius:12px;padding:18px;font-size:17px;line-height:1.5;color:#0A4F55">{{ t.signupThanks }}</div>
+</sc-if>
+<sc-if value="{{ signupOpen }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submitSignup }}" style="display:flex;flex-direction:column;gap:12px">
+<label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fProgram }}
+<select value="{{ signupProgram }}" onChange="{{ onSignupProgram }}" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E">
+<sc-for list="{{ programOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+</select>
+</label>
+<label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fName }}<input required style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E"></label>
+<label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fPhone }}<input required type="tel" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E"></label>
+<label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fMessageOpt }}<textarea rows="3" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E;resize:vertical"></textarea></label>
+<button type="submit" style="background:#0E7F88;color:#FFFFFF;border:none;padding:14px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer" style-hover="background:#0A4F55">{{ t.send }}</button>
+</form>
+</sc-if>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRoom }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Meeting room">
+<section style="max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,5vw,56px) 0;display:flex;flex-direction:column;gap:18px">
+<span style="font-size:15px;font-weight:500;color:#B8750F">{{ t.roomKicker }}</span>
+<h1 style="font-weight:500;font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-0.02em;margin:0">{{ t.roomTitle }}</h1>
+<p style="font-size:clamp(17px,1.4vw,19px);line-height:1.6;margin:0;max-width:40em;color:#3A4A4C;text-wrap:pretty">{{ t.roomText }}</p>
+</section>
+<section style="max-width:1200px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+<div style="position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#FFFFFF;border:1px solid #E3E6E2"><image-slot id="v3-room-1" shape="rect" fit="contain" src="assets/room-flyer.jpeg" placeholder="Meeting room"></image-slot></div>
+<div style="position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#EEF0EC"><image-slot id="v3-room-2" shape="rect" src="assets/moms-workshop.jpeg" placeholder="Meeting room in use"></image-slot></div>
+<div style="position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#EEF0EC"><image-slot id="v3-room-3" shape="rect" src="assets/moms-health-talk.jpeg" placeholder="Presentation in the meeting room"></image-slot></div>
+</section>
+<section style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px) clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,56px);align-items:start">
+<div style="display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<h2 style="font-weight:500;font-size:26px;line-height:1.2;margin:0">{{ t.roomIncluded }}</h2>
+<sc-for list="{{ roomAmenities }}" as="am" hint-placeholder-count="4">
+<div style="display:flex;gap:12px;align-items:baseline;font-size:17px;line-height:1.5"><span style="color:#0E7F88">✓</span><span>{{ am }}</span></div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<h2 style="font-weight:500;font-size:26px;line-height:1.2;margin:0">{{ t.roomRatesTitle }}</h2>
+<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:44px;font-weight:500;letter-spacing:-0.02em;color:#0E7F88">Afl. 65</span><span style="font-size:17px;color:#5C6B6D">{{ t.perHour }}</span></div>
+<p style="font-size:17px;line-height:1.55;margin:0;color:#3A4A4C;text-wrap:pretty">{{ t.roomRatesText }}</p>
+</div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E3E6E2;border-radius:16px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:16px">
+<h2 style="font-weight:500;font-size:26px;line-height:1.2;margin:0">{{ t.roomFormTitle }}</h2>
+<sc-if value="{{ roomSent }}" hint-placeholder-val="{{ false }}">
+<div style="background:#EEF5F4;border-radius:12px;padding:18px;font-size:17px;line-height:1.5;color:#0A4F55">{{ t.roomThanks }}</div>
+</sc-if>
+<sc-if value="{{ roomOpen }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submitRoom }}" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+<label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fDate }}<input required type="date" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E"></label>
+<label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fDuration }}<select style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E"><option>{{ t.dHour }}</option><option>{{ t.dHalf }}</option><option>{{ t.dFull }}</option></select></label>
+</div>
+<label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fPeople }}<input type="number" min="1" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E"></label>
+<label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fName }}<input required style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E"></label>
+<label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fPhone }}<input required type="tel" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E"></label>
+<button type="submit" style="background:#0E7F88;color:#FFFFFF;border:none;padding:14px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer" style-hover="background:#0A4F55">{{ t.roomFormTitle }}</button>
+</form>
+</sc-if>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="About">
+<section style="max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,64px);align-items:center">
+<div style="display:flex;flex-direction:column;gap:20px">
+<span style="font-size:15px;font-weight:500;color:#B8750F">{{ t.aboutKicker }}</span>
+<h1 style="font-weight:500;font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-0.02em;margin:0">{{ t.meaningTitle }}</h1>
+<p style="font-size:18px;line-height:1.65;margin:0;color:#3A4A4C;text-wrap:pretty">{{ t.meaningText }}</p>
+</div>
+<div style="position:relative;aspect-ratio:4/5;width:100%;max-width:400px;justify-self:center;border-radius:16px;overflow:hidden;background:#EEF0EC"><image-slot id="v3-about-diamond" shape="rect" src="assets/diamond-hand.jpeg" placeholder="Diamond"></image-slot></div>
+</section>
+<section style="border-top:1px solid #E3E6E2;background:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,64px);align-items:start">
+<div style="position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#EEF0EC"><image-slot id="v3-about-ricky" shape="rect" src="assets/ricky-hoek.jpg" placeholder="Ricky Hoek"></image-slot></div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<span style="font-size:15px;font-weight:500;color:#B8750F">{{ t.founderTitle }}</span>
+<h2 style="font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1.12;letter-spacing:-0.02em;margin:0">Ricky Hoek</h2>
+<p style="font-size:18px;line-height:1.65;margin:0;color:#3A4A4C;text-wrap:pretty">{{ t.founderP1 }}</p>
+<p style="font-size:18px;line-height:1.65;margin:0;color:#3A4A4C;text-wrap:pretty">{{ t.founderP2 }}</p>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSupport }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Support us">
+<section style="max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,5vw,56px) 0;display:flex;flex-direction:column;gap:18px">
+<span style="font-size:15px;font-weight:500;color:#B8750F">{{ t.supKicker }}</span>
+<h1 style="font-weight:500;font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-0.02em;margin:0;max-width:16em;text-wrap:balance">{{ t.supTitle }}</h1>
+<p style="font-size:clamp(17px,1.4vw,19px);line-height:1.6;margin:0;max-width:40em;color:#3A4A4C;text-wrap:pretty">{{ t.supText }}</p>
+</section>
+<section style="max-width:1200px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(20px,5vw,56px);display:flex;flex-direction:column;gap:20px">
+<h2 style="font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.2;margin:0">{{ t.sponsorStudentTitle }}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+<sc-for list="{{ studentOptions }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="text-align:left;background:#FFFFFF;border:{{ o.border }};border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px;cursor:pointer;color:#0D2B2E">
+<span style="font-size:16px;color:#5C6B6D">{{ o.label }}</span>
+<span style="font-size:34px;font-weight:500;letter-spacing:-0.02em">{{ o.amount }}</span>
+<span style="font-size:14px;color:#5C6B6D">{{ t.perStudent }}</span>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;font-weight:600">{{ t.otherSponsorTitle }}</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ projectOptions }}" as="o" hint-placeholder-count="4">
+<button onClick="{{ o.pick }}" style="border:{{ o.border }};padding:9px 16px;border-radius:999px;font-weight:500;font-size:15px;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="background:#EEF5F4">
+<div style="max-width:1200px;margin:0 auto;padding:clamp(48px,6vw,80px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start">
+<div style="background:#FFFFFF;border-radius:16px;padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;gap:14px">
+<h3 style="font-weight:500;font-size:24px;line-height:1.2;margin:0">{{ t.sponsorFormTitle }}</h3>
+<div style="font-size:15px;color:#0A4F55;background:#EEF5F4;padding:10px 12px;border-radius:10px">{{ sponsorSummary }}</div>
+<sc-if value="{{ sponsorSent }}" hint-placeholder-val="{{ false }}">
+<div style="background:#FBF3E4;border-radius:12px;padding:18px;font-size:17px;line-height:1.5">{{ t.sponsorThanks }}</div>
+</sc-if>
+<sc-if value="{{ sponsorOpen }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submitSponsor }}" style="display:flex;flex-direction:column;gap:12px">
+<input required placeholder="{{ t.fName }}" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E">
+<input placeholder="{{ t.fCompany }}" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E">
+<input required type="tel" placeholder="{{ t.fPhone }}" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E">
+<button type="submit" style="background:#0E7F88;color:#FFFFFF;border:none;padding:14px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer" style-hover="background:#0A4F55">{{ t.send }}</button>
+</form>
+</sc-if>
+</div>
+<div style="background:#FFFFFF;border-radius:16px;padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;gap:14px">
+<h3 style="font-weight:500;font-size:24px;line-height:1.2;margin:0">{{ t.donateTitle }}</h3>
+<p style="font-size:16px;line-height:1.55;margin:0;color:#3A4A4C">{{ t.donateText }}</p>
+<div style="display:flex;gap:4px;background:#EEF0EC;padding:4px;border-radius:12px;align-self:flex-start">
+<sc-for list="{{ freqOptions }}" as="f" hint-placeholder-count="2">
+<button onClick="{{ f.pick }}" style="border:none;padding:8px 14px;border-radius:9px;font-weight:500;font-size:15px;cursor:pointer;background:{{ f.bg }};color:#0D2B2E;box-shadow:{{ f.shadow }}">{{ f.label }}</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<sc-for list="{{ amountOptions }}" as="a" hint-placeholder-count="4">
+<button onClick="{{ a.pick }}" style="border:{{ a.border }};padding:12px 4px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer;background:{{ a.bg }};color:{{ a.fg }}">{{ a.label }}</button>
+</sc-for>
+</div>
+<button onClick="{{ donate }}" style="background:#0E7F88;color:#FFFFFF;border:none;padding:14px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer" style-hover="background:#0A4F55">{{ donateCta }}</button>
+</div>
+<div style="background:#FFFFFF;border-radius:16px;padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;gap:14px">
+<h3 style="font-weight:500;font-size:24px;line-height:1.2;margin:0">{{ t.volunteerTitle }}</h3>
+<p style="font-size:16px;line-height:1.55;margin:0;color:#3A4A4C">{{ t.volunteerText }}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ roles }}" as="r" hint-placeholder-count="4">
+<button onClick="{{ r.pick }}" style="border:{{ r.border }};padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px;cursor:pointer;background:{{ r.bg }};color:{{ r.fg }}">{{ r.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ volunteerSent }}" hint-placeholder-val="{{ false }}">
+<div style="background:#EEF5F4;border-radius:12px;padding:18px;font-size:17px;line-height:1.5;color:#0A4F55">{{ t.volunteerThanks }}</div>
+</sc-if>
+<sc-if value="{{ volunteerOpen }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submitVolunteer }}" style="display:flex;flex-direction:column;gap:12px">
+<input required placeholder="{{ t.fName }}" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E">
+<input required type="tel" placeholder="{{ t.fPhone }}" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E">
+<button type="submit" style="background:#0E7F88;color:#FFFFFF;border:none;padding:14px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer" style-hover="background:#0A4F55">{{ t.signMeUp }}</button>
+</form>
+</sc-if>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Contact">
+<section style="max-width:1200px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(20px,5vw,56px) clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,56px);align-items:start">
+<div style="display:flex;flex-direction:column;gap:24px">
+<span style="font-size:15px;font-weight:500;color:#B8750F">{{ t.navContact }}</span>
+<h1 style="font-weight:500;font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-0.02em;margin:0">{{ t.contactTitle }}</h1>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ contactRows }}" as="c" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid #E3E6E2;font-size:17px;line-height:1.5">
+<span style="color:#5C6B6D">{{ c.k }}</span><span>{{ c.v }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;gap:14px;align-items:center">
+<div style="position:relative;width:112px;height:64px;border-radius:8px;overflow:hidden;background:#EEF0EC;flex-shrink:0"><image-slot id="v3-building" shape="rect" src="assets/sibari-building.jpeg" placeholder="Building"></image-slot></div>
+<span style="font-size:15px;line-height:1.45;color:#5C6B6D">{{ t.buildingHint }}</span>
+</div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E3E6E2;border-radius:16px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:16px">
+<h2 style="font-weight:500;font-size:26px;line-height:1.2;margin:0">{{ t.msgTitle }}</h2>
+<sc-if value="{{ contactSent }}" hint-placeholder-val="{{ false }}">
+<div style="background:#EEF5F4;border-radius:12px;padding:18px;font-size:17px;line-height:1.5;color:#0A4F55">{{ t.contactThanks }}</div>
+</sc-if>
+<sc-if value="{{ contactOpen }}" hint-placeholder-val="{{ true }}">
+<form onSubmit="{{ submitContact }}" style="display:flex;flex-direction:column;gap:12px">
+<input required placeholder="{{ t.fName }}" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E">
+<input required type="tel" placeholder="{{ t.fPhone }}" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E">
+<textarea required rows="5" placeholder="{{ t.fMessage }}" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E;resize:vertical"></textarea>
+<button type="submit" style="background:#0E7F88;color:#FFFFFF;border:none;padding:14px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;cursor:pointer" style-hover="background:#0A4F55">{{ t.send }}</button>
+</form>
+</sc-if>
+</div>
+</section>
+</div>
+</sc-if>
+
+</main>
+
+<footer style="border-top:1px solid #E3E6E2;background:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(20px,5vw,56px) 28px;display:flex;flex-direction:column;gap:36px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:32px">
+<div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+<dc-import name="SibariLogo" layout="horizontal" background="#FFFFFF" mark-height="{{ 40 }}" hint-size="160px,40px"></dc-import>
+<span style="font-size:15px;line-height:1.5;color:#5C6B6D">{{ t.heroTitle }}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:14px;font-weight:600">{{ t.footerPages }}</span>
+<sc-for list="{{ footerLinks }}" as="l" hint-placeholder-count="6">
+<button onClick="{{ l.go }}" style="background:none;border:none;padding:0;text-align:left;color:#3A4A4C;font-size:15px;cursor:pointer" style-hover="color:#0E7F88">{{ l.label }}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#3A4A4C">
+<span style="font-size:14px;font-weight:600;color:#0D2B2E">{{ t.footerVisit }}</span>
+<span>Washington 57-F, Noord</span>
+<span>{{ t.landmark }}</span>
+<a href="https://wa.me/2975608648">560-8648</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:#3A4A4C">
+<span style="font-size:14px;font-weight:600;color:#0D2B2E">{{ t.footerFollow }}</span>
+<a href="https://www.facebook.com/sibarifoundation">Facebook</a>
+<a href="https://www.instagram.com/sibarifoundation">Instagram</a>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#5C6B6D;border-top:1px solid #E3E6E2;padding-top:20px">
+<span>© 2026 Sibari Foundation · Noord, Aruba</span>
+<span>{{ t.founded }}</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;initialPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;projects&quot;,&quot;room&quot;,&quot;about&quot;,&quot;support&quot;,&quot;contact&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;defaultLanguage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;pap&quot;,&quot;en&quot;,&quot;es&quot;],&quot;default&quot;:&quot;pap&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showAnnouncement&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const SIBARI_T = {
+  en: {
+    capFootball: 'Free time: football', capRicky: 'Ricky with our students',
+    navProjects: 'Projects', navRoom: 'Meeting room', navAbout: 'About us', navSupport: 'Support us', navContact: 'Contact', navHome: 'Home',
+    announce: 'Impulso Hubenil is open, homework guidance and free time for ages 12–18.', announceCta: 'Enroll now',
+    sponsorBtn: 'Sponsor us',
+    heroTitle: 'Helping Aruban youth and families move forward.',
+    heroText: "We're a local social enterprise in Noord. Our homework program Impulso Hubenil is running now, with more projects for parents, language learners and the community on the way.",
+    heroCta1: 'Enroll a student', heroCta2: 'Sponsor a student',
+    statusNow: 'Running now', statusSoon: 'Coming soon', statusFuture: 'In the future', statusRoom: 'Available to book',
+    ihSub: 'Homework guidance and free time',
+    ihText: 'Every school day, students come straight from school to our space in Noord. They get help with their homework, a good lunch, and time to relax and have fun, in a safe, positive place.',
+    includesTitle: 'The price includes', enroll: 'Enroll', callUs: 'WhatsApp 560-8648',
+    galleryTitle: 'An afternoon at Sibari',
+    projectsTitle: 'Our projects', projectsIntro: 'One is running, more are coming. Each one helps people in Aruba take their next step.',
+    progTitle: 'Projects for every stage of life',
+    quote: "As a social worker I've seen how far people go once someone believes in them. Sibari is here so more Aruban families have that support and keep moving forward.",
+    founderRole: 'Founder · Social worker', aboutLink: 'Our story',
+    sponsorBandTitle: 'Afl. 500 gives one student a full month.',
+    sponsorBandText: 'Homework help, transport, lunch and a safe place to grow. Businesses and families can sponsor a student for a month, a semester or a full school year.',
+    visitTitle: 'Visit us', visitText: 'Washington 57-F, Noord, near Papiamento Restaurant.', phoneLabel: 'Phone & WhatsApp', directions: 'Contact & directions',
+    partnersTitle: 'Our partners', partnerSlot: 'Your logo here',
+    cafeText: 'Our next dream: a community café where neighbours meet over good coffee, and every cup helps fund our programs. Want to help make it happen?',
+    cafeCta: 'Become a founding partner',
+    signupTitle: 'Sign up or ask a question', signupText: "Leave your details and we'll call you back. Prefer to talk now? Call or WhatsApp 560-8648.",
+    signupThanks: "Thank you! We'll call you within three working days.",
+    fProgram: 'Project', fName: 'Name', fPhone: 'Phone or WhatsApp', fMessageOpt: 'Message (optional)', fMessage: 'Message', fCompany: 'Company (optional)', send: 'Send',
+    roomKicker: 'Rent our space', roomTitle: 'Meeting room',
+    roomText: 'A bright, air-conditioned room in Noord for meetings, trainings and workshops, available outside homework hours. Every booking helps fund our programs.',
+    roomIncluded: "What's included", roomRatesTitle: 'Rates',
+    roomRatesText: 'Food and drinks can be arranged on request. Prices valid for 2026.',
+    roomFormTitle: 'Request a booking', fDate: 'Date', fDuration: 'Duration', dHour: 'Per hour', dHalf: 'Half day', dFull: 'Full day', fPeople: 'Number of people',
+    roomThanks: "Thanks! We'll confirm availability within one working day.",
+    aboutKicker: 'About us', meaningTitle: 'What Sibari means',
+    meaningText: "Sibari comes from the Arawak language and means “strong rock”, something steady that people can build on. That's what we want to be for the families we work with.",
+    founderTitle: 'Our founder',
+    founderP1: 'Ricky Hoek is a social worker who has spent years working alongside Aruban families. He saw young people with real potential held back by small things, like having no quiet place to study or no one to ask for help. He also saw parents trying to manage on their own.',
+    founderP2: 'He started Sibari Foundation with one goal: helping Aruban people move forward, together with volunteers, partners and sponsors.',
+    supKicker: 'Support us', supTitle: 'Sponsor a student, a project or our future café.',
+    supText: "Businesses and families in Aruba make our work possible. Choose what you'd like to support, we'll keep you updated on what it achieves.",
+    sponsorStudentTitle: 'Sponsor a student at Impulso Hubenil', perStudent: 'per student',
+    otherSponsorTitle: 'Or support a project', sponsorFormTitle: 'Get in touch', selected: 'Selected',
+    sponsorThanks: 'Masha danki! Ricky will contact you personally within two working days.',
+    donateTitle: 'Donate', donateText: 'Every gift goes straight into our programs.', once: 'One-time', monthly: 'Monthly', donateBtn: 'Donate', perMonth: 'monthly',
+    volunteerTitle: 'Volunteer', volunteerText: 'Help with homework, activities or events, even a few hours a month makes a difference.',
+    signMeUp: 'Sign me up', volunteerThanks: "Masha danki! We'll be in touch within a week.",
+    contactTitle: 'Visit or get in touch', msgTitle: 'Send a message', contactThanks: "Masha danki, we'll get back to you soon.",
+    buildingHint: 'Look for number 57-F with the two arched windows.',
+    kAddress: 'Address', kLandmark: 'Landmark', kPhone: 'Phone & WhatsApp', kSocial: 'Facebook & Instagram',
+    landmark: 'Near Papiamento Restaurant',
+    footerPages: 'Pages', footerVisit: 'Visit', footerFollow: 'Follow us', founded: 'Founded by Ricky Hoek',
+    kFor: 'For', kWhen: 'When', kPrice: 'Price', kDuration: 'Duration', kNext: 'Next group', kPartner: 'Partner',
+    ihFor: '12–18 years', ihWhen: 'Daily, 2:00–6:00 PM', ihPrice: 'Afl. 500 per child, per month',
+    ihInc: ['Daily homework guidance', 'Transport from school', 'Lunch and snack', 'A safe, positive environment', 'Monthly workshop', 'Free time to develop yourself'],
+    enName: 'English for beginners', enSub: 'For Spanish speakers · 12 weeks',
+    enDesc: 'A basic English course from zero. Build confidence step by step, two evenings a week, with all materials included.',
+    enDuration: '12 weeks, twice a week', enWhen: '7:30–9:00 PM', enPrice: 'Afl. 625 · can be paid in 2 installments', datesSoon: 'Dates coming soon',
+    enIncTitle: "What's included", enInc: ['All course materials', 'Learn from zero, step by step', 'Small group, limited places'],
+    pmSub: 'For young mothers · with Colours of our Heart',
+    pmDesc: 'A program for young mothers who want to grow alongside their child and build a bright future, because together it\u2019s easier.',
+    pmFor: 'Young mothers', pmWhen: '9:00 AM–12:00 PM',
+    pmIncTitle: "You'll learn", pmInc: ['Know yourself', 'Manage your emotions', 'Build healthy relationships', 'Time management', 'Personal finances', 'Effective communication', 'Caring for yourself and your child'],
+    roomName: 'Meeting room', roomSub: 'For meetings, trainings and workshops',
+    cafeSub: 'A community café',
+    enrollCta: 'Enroll', waitlist: 'Join the waitlist',
+    amen: ['A pleasant, air-conditioned space', 'Wi-Fi', 'TV screen for presentations', 'Large meeting table', 'Food & drinks on request'], perHour: 'per hour · minimum 2 hours',
+    momsGalleryTitle: 'Workshops we\u2019ve held for mothers', momsGalleryText: 'Health talks, hair and make-up workshops and group sessions. Powermoms di Amor builds on this start.',
+    month1: 'One month', semester: 'One semester (5 months)', year: 'Full school year (10 months)',
+    general: 'Where it\u2019s needed most',
+    roles: ['Homework help', 'Activities', 'Events', 'Transport']
+  },
+  pap: {
+    capFootball: 'Tempo liber: futbol', capRicky: 'Ricky cu nos studiantenan',
+    navProjects: 'Proyectonan', navRoom: 'Sala di reunion', navAbout: 'Tocante nos', navSupport: 'Sostene nos', navContact: 'Contacto', navHome: 'Inicio',
+    announce: 'Impulso Hubenil ta habri, guia cu huiswerk y tempo liber pa hoben di 12 pa 18 aña.', announceCta: 'Inscribi awor',
+    sponsorBtn: 'Bira sponsor',
+    heroTitle: 'Nos ta yuda hobennan y famianan di Aruba bay dilanti.',
+    heroText: 'Nos ta un empresa social local na Noord. Nos programa di huiswerk Impulso Hubenil ta activo awor, y mas proyecto pa mayornan, pa siña idioma y pa comunidad ta bini.',
+    heroCta1: 'Inscribi un studiante', heroCta2: 'Sponsor un studiante',
+    statusNow: 'Activo awor', statusSoon: 'Ta bini pronto', statusFuture: 'Den futuro', statusRoom: 'Disponibel pa hur',
+    ihSub: 'Guia cu huiswerk y tempo liber',
+    ihText: 'Tur dia di scol, studiantenan ta bini directo for di scol na nos luga na Noord. Nan ta haya yudansa cu nan huiswerk, un bon lunch, y tempo pa relaha y diberti, den un ambiente sigur y positivo.',
+    includesTitle: 'E prijs ta inclui', enroll: 'Inscribi', callUs: 'WhatsApp 560-8648',
+    galleryTitle: 'Un atardi na Sibari',
+    projectsTitle: 'Nos proyectonan', projectsIntro: 'Un ta activo caba, mas ta bini. Cada un ta yuda hende na Aruba tuma e siguiente paso.',
+    progTitle: 'Proyectonan pa tur etapa di bida',
+    quote: 'Como trahador social mi a mira con leu hende por yega ora tin un persona cu ta cree den nan. Sibari ta aki pa mas famia Arubano tin e sosten ey, y sigui bay dilanti.',
+    founderRole: 'Fundador · Trahador social', aboutLink: 'Nos historia',
+    sponsorBandTitle: 'Afl. 500 ta duna un studiante un luna completo.',
+    sponsorBandText: 'Yudansa cu huiswerk, transporte, lunch y un luga sigur pa crece. Negocio y famia por sponsor un studiante pa un luna, un semester of un aña escolar completo.',
+    visitTitle: 'Bin bishita nos', visitText: 'Washington 57-F, Noord, banda di Restaurant Papiamento.', phoneLabel: 'Telefon y WhatsApp', directions: 'Contacto y direccion',
+    partnersTitle: 'Nos socionan', partnerSlot: 'Bo logo aki',
+    cafeText: 'Nos siguiente soño: un café pa comunidad unda bisiñanan ta topa cu un bon kopi di cafe, y cada kopi ta yuda financia nos programanan. Bo kier yuda haci esaki realidad?',
+    cafeCta: 'Bira socio fundador',
+    signupTitle: 'Inscribi of haci un pregunta', signupText: 'Laga bo datonan y nos lo yama bo. Bo ta prefera papia awor mes? Yama of WhatsApp 560-8648.',
+    signupThanks: 'Masha danki! Nos lo yama bo den tres dia di trabao.',
+    fProgram: 'Proyecto', fName: 'Nomber', fPhone: 'Telefon of WhatsApp', fMessageOpt: 'Mensahe (opcional)', fMessage: 'Mensahe', fCompany: 'Compania (opcional)', send: 'Manda',
+    roomKicker: 'Hur nos espacio', roomTitle: 'Sala di reunion',
+    roomText: 'Un sala cla y cu airco na Noord pa reunion, training y workshop, disponibel pafo di oranan di huiswerk. Cada reservacion ta yuda financia nos programanan.',
+    roomIncluded: 'Kico ta incluí', roomRatesTitle: 'Tarifa',
+    roomRatesText: 'Cuminda y bebida ta disponibel riba peticion. Prijs ta aplicabel pa aña 2026.',
+    roomFormTitle: 'Pidi un reservacion', fDate: 'Fecha', fDuration: 'Duracion', dHour: 'Pa ora', dHalf: 'Mita dia', dFull: 'Dia completo', fPeople: 'Cantidad di persona',
+    roomThanks: 'Masha danki! Nos lo confirma si e sala ta disponibel den un dia di trabao.',
+    aboutKicker: 'Tocante nos', meaningTitle: 'Kico Sibari kiermen',
+    meaningText: 'Sibari ta bini for di e idioma Arawak y ta nifica “baranca fuerte”, algo firme riba cual hende por construi. Esey ta loke nos kier ta pa e famianan cu cual nos ta traha.',
+    founderTitle: 'Nos fundador',
+    founderP1: 'Ricky Hoek ta un trahador social cu a traha hopi aña hunto cu famianan Arubano. El a mira hobennan cu hopi potencial cu ta keda atras pa cosnan chikito, manera no tin un luga trankil pa studia of ningun hende pa pidi yudansa. El a mira tambe mayornan cu ta purba maneha tur cos nan so.',
+    founderP2: 'El a cuminsa Sibari Foundation cu un meta: yuda hende Arubano bay dilanti, hunto cu voluntario, socio y sponsor.',
+    supKicker: 'Sostene nos', supTitle: 'Sponsor un studiante, un proyecto of nos café di futuro.',
+    supText: 'Negocio y famia na Aruba ta haci nos trabao posibel. Scoge loke bo kier sostene, nos ta tene bo na haltura di loke bo sosten ta logra.',
+    sponsorStudentTitle: 'Sponsor un studiante na Impulso Hubenil', perStudent: 'pa studiante',
+    otherSponsorTitle: 'Of sostene un proyecto', sponsorFormTitle: 'Tuma contacto', selected: 'Scogido',
+    sponsorThanks: 'Masha danki! Ricky lo tuma contacto cu bo personalmente den dos dia di trabao.',
+    donateTitle: 'Haci un donacion', donateText: 'Cada donacion ta bay directo na nos programanan.', once: 'Un biaha', monthly: 'Tur luna', donateBtn: 'Dona', perMonth: 'tur luna',
+    volunteerTitle: 'Bira voluntario', volunteerText: 'Yuda cu huiswerk, actividad of evento, asta un par di ora pa luna ta haci un diferencia.',
+    signMeUp: 'Inscribi mi', volunteerThanks: 'Masha danki! Nos lo tuma contacto cu bo den un siman.',
+    contactTitle: 'Bin bishita nos of tuma contacto', msgTitle: 'Manda un mensahe', contactThanks: 'Masha danki, nos lo contesta bo pronto.',
+    buildingHint: 'Busca number 57-F cu e dos bentana na forma di arco.',
+    kAddress: 'Adres', kLandmark: 'Referencia', kPhone: 'Telefon y WhatsApp', kSocial: 'Facebook y Instagram',
+    landmark: 'Banda di Restaurant Papiamento',
+    footerPages: 'Paginanan', footerVisit: 'Bishita', footerFollow: 'Sigui nos', founded: 'Fundá pa Ricky Hoek',
+    kFor: 'Pa', kWhen: 'Orario', kPrice: 'Prijs', kDuration: 'Duracion', kNext: 'Siguiente grupo', kPartner: 'Socio',
+    ihFor: '12–18 aña', ihWhen: 'Diariamente, 2:00–6:00 PM', ihPrice: 'Afl. 500 pa mucha, pa luna',
+    ihInc: ['Guia diario cu huiswerk', 'Transporte for di scol pa e luga', 'Lunch y snack', 'Ambiente sigur y positivo', 'Tayer mensual', 'Tempo liber pa desaroya bo mes'],
+    enName: 'Ingles pa principiante', enSub: 'Pa hende cu ta papia Spaño · 12 siman',
+    enDesc: 'Un curso basico di Ingles desde cero. Gana confianza paso pa paso, dos anochi pa siman, cu tur material incluí.',
+    enDuration: '12 siman, dos biaha pa siman', enWhen: '7:30–9:00 PM', enPrice: 'Afl. 625 · por paga den 2 cuota', datesSoon: 'Fecha ta bini pronto',
+    enIncTitle: 'Kico ta incluí', enInc: ['Tur material di curso', 'Siña desde cero, paso pa paso', 'Grupo chikito, cupo limita'],
+    pmSub: 'Pa mama hoben · cu Colours of our Heart',
+    pmDesc: 'Un programa special pa mama hoben cu kier bira su mihor version, crece hunto cu su yiu y construi un futuro briante, pasobra hunto ta mas facil.',
+    pmFor: 'Mama hoben', pmWhen: '9:00 AM–12:00 PM',
+    pmIncTitle: 'Bo lo siña', pmInc: ['Conoce bo mes', 'Maneha bo emocion', 'Construi relacionnan saludabel', 'Organisacion di tempo', 'Finansa personal', 'Comunicacion efectivo', 'Cuido di bo mes y bo yiu'],
+    roomName: 'Sala di reunion', roomSub: 'Pa reunion, training y workshop',
+    cafeSub: 'Un café pa comunidad',
+    enrollCta: 'Inscribi', waitlist: 'Pone bo nomber riba e lista di espera',
+    amen: ['Espacio agradabel cu airco', 'Wifi', 'TV pa presentacion', 'Mesa grandi pa reunion', 'Cuminda y bebida riba peticion'], perHour: 'pa ora · minimo 2 ora',
+    momsGalleryTitle: 'Tayernan cu nos a tene pa mama', momsGalleryText: 'Charla di salud, tayer di cabey y make-up y sesion di grupo. Powermoms di Amor ta sigui riba e base aki.',
+    month1: 'Un luna', semester: 'Un semester (5 luna)', year: 'Aña escolar completo (10 luna)',
+    general: 'Unda tin mas mester',
+    roles: ['Yudansa cu huiswerk', 'Actividad', 'Evento', 'Transporte']
+  },
+  es: {
+    capFootball: 'Tiempo libre: fútbol', capRicky: 'Ricky con nuestros estudiantes',
+    navProjects: 'Proyectos', navRoom: 'Sala de reuniones', navAbout: 'Sobre nosotros', navSupport: 'Apóyanos', navContact: 'Contacto', navHome: 'Inicio',
+    announce: 'Impulso Hubenil está abierto: apoyo con las tareas y tiempo libre para jóvenes de 12 a 18 años.', announceCta: 'Inscríbete ahora',
+    sponsorBtn: 'Patrocinar',
+    heroTitle: 'Ayudando a los jóvenes y las familias de Aruba a salir adelante.',
+    heroText: 'Somos una empresa social local en Noord. Nuestro programa de tareas Impulso Hubenil ya está en marcha, y vienen más proyectos para padres, estudiantes de idiomas y la comunidad.',
+    heroCta1: 'Inscribir a un estudiante', heroCta2: 'Patrocinar a un estudiante',
+    statusNow: 'En marcha', statusSoon: 'Próximamente', statusFuture: 'En el futuro', statusRoom: 'Disponible para alquilar',
+    ihSub: 'Apoyo con las tareas y tiempo libre',
+    ihText: 'Cada día escolar, los estudiantes vienen directamente de la escuela a nuestro espacio en Noord. Reciben ayuda con sus tareas, un buen almuerzo y tiempo para relajarse y divertirse, en un ambiente seguro y positivo.',
+    includesTitle: 'El precio incluye', enroll: 'Inscribir', callUs: 'WhatsApp 560-8648',
+    galleryTitle: 'Una tarde en Sibari',
+    projectsTitle: 'Nuestros proyectos', projectsIntro: 'Uno ya está en marcha y vienen más. Cada uno ayuda a la gente de Aruba a dar su siguiente paso.',
+    progTitle: 'Proyectos para cada etapa de la vida',
+    quote: 'Como trabajador social he visto lo lejos que llega la gente cuando alguien cree en ellos. Sibari existe para que más familias arubanas tengan ese apoyo y sigan adelante.',
+    founderRole: 'Fundador · Trabajador social', aboutLink: 'Nuestra historia',
+    sponsorBandTitle: 'Afl. 500 le da a un estudiante un mes completo.',
+    sponsorBandText: 'Ayuda con las tareas, transporte, almuerzo y un lugar seguro para crecer. Empresas y familias pueden patrocinar a un estudiante por un mes, un semestre o un año escolar completo.',
+    visitTitle: 'Visítanos', visitText: 'Washington 57-F, Noord, cerca del Restaurante Papiamento.', phoneLabel: 'Teléfono y WhatsApp', directions: 'Contacto y cómo llegar',
+    partnersTitle: 'Nuestros socios', partnerSlot: 'Tu logo aquí',
+    cafeText: 'Nuestro próximo sueño: un café comunitario donde los vecinos se encuentran con un buen café, y cada taza ayuda a financiar nuestros programas. ¿Quieres ayudar a hacerlo realidad?',
+    cafeCta: 'Sé socio fundador',
+    signupTitle: 'Inscríbete o haz una pregunta', signupText: 'Deja tus datos y te llamamos. ¿Prefieres hablar ahora? Llama o escribe por WhatsApp al 560-8648.',
+    signupThanks: '¡Gracias! Te llamaremos en un plazo de tres días hábiles.',
+    fProgram: 'Proyecto', fName: 'Nombre', fPhone: 'Teléfono o WhatsApp', fMessageOpt: 'Mensaje (opcional)', fMessage: 'Mensaje', fCompany: 'Empresa (opcional)', send: 'Enviar',
+    roomKicker: 'Alquila nuestro espacio', roomTitle: 'Sala de reuniones',
+    roomText: 'Una sala luminosa y con aire acondicionado en Noord para reuniones, capacitaciones y talleres, disponible fuera del horario de tareas. Cada reserva ayuda a financiar nuestros programas.',
+    roomIncluded: 'Qué incluye', roomRatesTitle: 'Tarifas',
+    roomRatesText: 'Comida y bebida disponibles a petición. Precios válidos para 2026.',
+    roomFormTitle: 'Solicitar una reserva', fDate: 'Fecha', fDuration: 'Duración', dHour: 'Por hora', dHalf: 'Medio día', dFull: 'Día completo', fPeople: 'Número de personas',
+    roomThanks: '¡Gracias! Confirmaremos la disponibilidad en un día hábil.',
+    aboutKicker: 'Sobre nosotros', meaningTitle: 'Qué significa Sibari',
+    meaningText: 'Sibari viene de la lengua arahuaca y significa “roca fuerte”: algo firme sobre lo que se puede construir. Eso es lo que queremos ser para las familias con las que trabajamos.',
+    founderTitle: 'Nuestro fundador',
+    founderP1: 'Ricky Hoek es un trabajador social que lleva años trabajando junto a familias arubanas. Vio a jóvenes con mucho potencial frenados por cosas pequeñas, como no tener un lugar tranquilo para estudiar o a nadie a quien pedir ayuda. También vio a padres intentando salir adelante solos.',
+    founderP2: 'Fundó Sibari Foundation con un objetivo: ayudar a la gente de Aruba a salir adelante, junto con voluntarios, socios y patrocinadores.',
+    supKicker: 'Apóyanos', supTitle: 'Patrocina a un estudiante, un proyecto o nuestro futuro café.',
+    supText: 'Empresas y familias de Aruba hacen posible nuestro trabajo. Elige qué quieres apoyar y te mantendremos al tanto de lo que logra tu apoyo.',
+    sponsorStudentTitle: 'Patrocina a un estudiante en Impulso Hubenil', perStudent: 'por estudiante',
+    otherSponsorTitle: 'O apoya un proyecto', sponsorFormTitle: 'Contáctanos', selected: 'Seleccionado',
+    sponsorThanks: '¡Muchas gracias! Ricky se pondrá en contacto contigo personalmente en dos días hábiles.',
+    donateTitle: 'Donar', donateText: 'Cada donación va directamente a nuestros programas.', once: 'Única vez', monthly: 'Mensual', donateBtn: 'Donar', perMonth: 'al mes',
+    volunteerTitle: 'Voluntariado', volunteerText: 'Ayuda con las tareas, actividades o eventos: incluso unas pocas horas al mes marcan la diferencia.',
+    signMeUp: 'Inscríbeme', volunteerThanks: '¡Muchas gracias! Nos pondremos en contacto en una semana.',
+    contactTitle: 'Visítanos o escríbenos', msgTitle: 'Envía un mensaje', contactThanks: 'Muchas gracias, te responderemos pronto.',
+    buildingHint: 'Busca el número 57-F con las dos ventanas en arco.',
+    kAddress: 'Dirección', kLandmark: 'Referencia', kPhone: 'Teléfono y WhatsApp', kSocial: 'Facebook e Instagram',
+    landmark: 'Cerca del Restaurante Papiamento',
+    footerPages: 'Páginas', footerVisit: 'Visítanos', footerFollow: 'Síguenos', founded: 'Fundada por Ricky Hoek',
+    kFor: 'Para', kWhen: 'Horario', kPrice: 'Precio', kDuration: 'Duración', kNext: 'Próximo grupo', kPartner: 'Socio',
+    ihFor: '12–18 años', ihWhen: 'Diario, 2:00–6:00 PM', ihPrice: 'Afl. 500 por niño, al mes',
+    ihInc: ['Apoyo diario con las tareas', 'Transporte desde la escuela', 'Almuerzo y merienda', 'Ambiente seguro y positivo', 'Taller mensual', 'Tiempo libre para desarrollarte'],
+    enName: 'Inglés para principiantes', enSub: 'Para hispanohablantes · 12 semanas',
+    enDesc: 'Curso básico de inglés desde cero. Gana confianza paso a paso, dos noches por semana, con todo el material incluido.',
+    enDuration: '12 semanas, 2 veces por semana', enWhen: '7:30–9:00 PM', enPrice: 'Afl. 625 · posibilidad de pago en 2 cuotas', datesSoon: 'Fechas próximamente',
+    enIncTitle: 'Qué incluye', enInc: ['Todo el material del curso', 'Aprende desde cero, paso a paso', 'Grupo pequeño, cupos limitados'],
+    pmSub: 'Para madres jóvenes · con Colours of our Heart',
+    pmDesc: 'Un programa especial para madres jóvenes que quieren ser su mejor versión, crecer junto a su hijo y construir un futuro brillante, porque juntas es más fácil.',
+    pmFor: 'Madres jóvenes', pmWhen: '9:00 AM–12:00 PM',
+    pmIncTitle: 'Aprenderás', pmInc: ['Conócete a ti misma', 'Maneja tus emociones', 'Construye relaciones saludables', 'Organización del tiempo', 'Finanzas personales', 'Comunicación efectiva', 'Cuidado de ti y de tu hijo'],
+    roomName: 'Sala de reuniones', roomSub: 'Para reuniones, capacitaciones y talleres',
+    cafeSub: 'Un café comunitario',
+    enrollCta: 'Inscribirse', waitlist: 'Únete a la lista de espera',
+    amen: ['Espacio agradable con aire acondicionado', 'Wi-Fi', 'Pantalla de TV para presentaciones', 'Mesa grande de reuniones', 'Comida y bebida a petición'], perHour: 'por hora · mínimo 2 horas',
+    momsGalleryTitle: 'Talleres que hemos realizado para madres', momsGalleryText: 'Charlas de salud, talleres de peluquería y maquillaje y sesiones en grupo. Powermoms di Amor parte de esta base.',
+    month1: 'Un mes', semester: 'Un semestre (5 meses)', year: 'Año escolar completo (10 meses)',
+    general: 'Donde más se necesite',
+    roles: ['Ayuda con tareas', 'Actividades', 'Eventos', 'Transporte']
+  }
+};
+
+class Component extends DCLogic {
+  state = {
+    page: this.props.initialPage ?? 'home',
+    lang: (() => { try { return localStorage.getItem('sibari-lang') || null; } catch (e) { return null; } })() || (this.props.defaultLanguage ?? 'pap'),
+    hero: 0, menuOpen: false, vw: (typeof window !== 'undefined' ? window.innerWidth : 1200), sponsorChoice: 'ih-1', freq: 'once', amount: 50, role: 0, signupProgram: 'ih',
+    signupSent: false, sponsorSent: false, roomSent: false, contactSent: false, volunteerSent: false
+  };
+  go(page, anchor) {
+    this.setState({ page, menuOpen: false });
+    setTimeout(() => {
+      try {
+        const el = anchor && document.getElementById(anchor);
+        window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY - 90 : 0 });
+      } catch (e) {}
+    }, 30);
+  }
+  componentDidMount() { this.startHero(); this.onResize = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { clearInterval(this.heroTimer); window.removeEventListener('resize', this.onResize); }
+  startHero() { clearInterval(this.heroTimer); this.heroTimer = setInterval(() => this.setState(s => ({ hero: (s.hero + 1) % 5 })), 5000); }
+  heroGo(n) { this.setState({ hero: (n + 5) % 5 }); this.startHero(); }
+  setLang(lang) { this.setState({ lang }); try { localStorage.setItem('sibari-lang', lang); } catch (e) {} }
+  renderVals() {
+    const s = this.state, p = s.page;
+    const t = SIBARI_T[s.lang] || SIBARI_T.en;
+    const TEAL = '#0E7F88', INK = '#0D2B2E';
+    const awg = n => 'Afl. ' + n.toLocaleString('en-US');
+    const signupFor = k => () => { this.setState({ signupProgram: k }); this.go('projects', 'signup'); };
+    const status = {
+      now: { status: t.statusNow, statusBg: '#E3F4EC', statusFg: '#1D6B49', dot: '#2DB37A' },
+      soon: { status: t.statusSoon, statusBg: '#FBF3E4', statusFg: '#8A5A0B', dot: '#D8962C' },
+      future: { status: t.statusFuture, statusBg: '#EEF0EC', statusFg: '#3A4A4C', dot: '#8A9698' },
+      room: { status: t.statusRoom, statusBg: '#EEF5F4', statusFg: '#0A4F55', dot: TEAL }
+    };
+    const nav = [['projects', t.navProjects], ['room', t.navRoom], ['about', t.navAbout], ['support', t.navSupport], ['contact', t.navContact]];
+    const forms = {};
+    ['signup', 'sponsor', 'room', 'contact', 'volunteer'].forEach(k => {
+      forms[k + 'Sent'] = s[k + 'Sent'];
+      forms[k + 'Open'] = !s[k + 'Sent'];
+      forms['submit' + k[0].toUpperCase() + k.slice(1)] = e => { e.preventDefault(); this.setState({ [k + 'Sent']: true }); };
+    });
+    const studentOpts = [['ih-1', t.month1, 500], ['ih-5', t.semester, 2500], ['ih-10', t.year, 5000]];
+    const projOpts = [['pm', 'Powermoms di Amor'], ['en', t.enName], ['cafe', 'Sibari Café'], ['general', t.general]];
+    const choiceLabel = (() => {
+      const so = studentOpts.find(o => o[0] === s.sponsorChoice);
+      if (so) return 'Impulso Hubenil · ' + so[1] + ' · ' + awg(so[2]);
+      const po = projOpts.find(o => o[0] === s.sponsorChoice);
+      return po ? po[1] : '';
+    })();
+    return {
+      ...forms, t,
+      ...(() => {
+        const slides = [
+          { src: 'assets/students-tutor.jpeg', caption: 'Impulso Hubenil · ' + t.statusNow, dot: '#2DB37A' },
+          { src: 'assets/students-table-full.jpeg', caption: 'Impulso Hubenil · ' + t.statusNow, dot: '#2DB37A' },
+          { src: 'assets/students-soccer-1.jpeg', caption: t.capFootball, dot: '#2DB37A' },
+          { src: 'assets/moms-selfie-ricky.jpeg', caption: 'Powermoms di Amor', dot: '#D8962C' },
+          { src: 'assets/students-group.jpeg', caption: t.capRicky, dot: '#0E7F88' }
+        ];
+        const cur = slides[s.hero] || slides[0];
+        return {
+          heroSlides: slides.map((sl, i) => ({ ...sl, bg: 'url(' + sl.src + ')', opacity: i === s.hero ? 1 : 0 })),
+          heroCaption: cur.caption, heroDot: cur.dot,
+          heroPrev: () => this.heroGo(s.hero - 1), heroNext: () => this.heroGo(s.hero + 1),
+          heroDots: slides.map((sl, i) => ({ label: sl.caption, go: () => this.heroGo(i), w: i === s.hero ? '22px' : '6px', bg: i === s.hero ? '#FFFFFF' : 'rgba(255,255,255,0.6)' }))
+        };
+      })(),
+      showAnnouncement: this.props.showAnnouncement ?? true,
+      isHome: p === 'home', isProjects: p === 'projects', isRoom: p === 'room', isAbout: p === 'about', isSupport: p === 'support', isContact: p === 'contact',
+      goHome: () => this.go('home'), goSupport: () => this.go('support'), goContact: () => this.go('contact'), goAbout: () => this.go('about'),
+      goSignup: signupFor('ih'),
+      navItems: nav.map(([k, label]) => ({ label, go: () => this.go(k), bg: p === k ? '#EEF5F4' : 'transparent', color: p === k ? TEAL : INK })),
+      wide: s.vw >= 980, narrow: s.vw < 980, mobileMenu: s.vw < 980 && s.menuOpen, menuOpen: s.menuOpen,
+      toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })),
+      bar1: s.menuOpen ? 'translateY(7px) rotate(45deg)' : 'none', bar2: s.menuOpen ? 0 : 1, bar3: s.menuOpen ? 'translateY(-7px) rotate(-45deg)' : 'none',
+      footerLinks: [['home', t.navHome], ...nav].map(([k, label]) => ({ label, go: () => this.go(k) })),
+      langs: [['en', 'EN', 'English'], ['pap', 'PAP', 'Papiamento'], ['es', 'ES', 'Español']].map(([k, label, name]) => ({
+        label, name, pick: () => this.setLang(k),
+        deco: s.lang === k ? 'underline' : 'none', bg: s.lang === k ? '#FFFFFF' : 'transparent', fg: s.lang === k ? TEAL : '#7D8A8B', shadow: s.lang === k ? '0 1px 3px rgba(13,43,46,0.14)' : 'none'
+      })),
+      ihFacts: [{ k: t.kFor, v: t.ihFor }, { k: t.kWhen, v: t.ihWhen }, { k: t.kPrice, v: t.ihPrice }],
+      ihIncludes: t.ihInc,
+      projectCards: [
+        { slot: 'v3-card-en', src: 'assets/flyer-ingles.jpeg', fit: 'contain', thumbBg: '#EEF0EC', name: t.enName, sub: t.enSub, ...status.soon, go: () => this.go('projects') },
+        { slot: 'v3-card-pm2', src: 'assets/flyer-powermoms.jpeg', fit: 'contain', thumbBg: '#EEF0EC', name: 'Powermoms di Amor', sub: t.pmSub, ...status.soon, go: () => this.go('projects') },
+        { slot: 'v3-card-cafe', src: 'assets/sibari-cafe-logo.jpeg', fit: 'contain', thumbBg: '#FFFFFF', name: 'Sibari Café', sub: t.cafeSub, ...status.future, go: () => this.go('projects') },
+        { slot: 'v3-card-room2', src: 'assets/room-flyer.jpeg', fit: 'contain', thumbBg: '#EEF0EC', name: t.roomName, sub: t.roomSub, ...status.room, go: () => this.go('room') }
+      ],
+      partnerSlots: [t.partnerSlot, t.partnerSlot],
+      programs: [
+        { slot: 'v3-prog-ih2', src: 'assets/students-study-1.jpeg', fit: 'cover', name: 'Impulso Hubenil', sub: t.ihSub, desc: t.ihText, ...status.now,
+          facts: [{ k: t.kFor, v: t.ihFor }, { k: t.kWhen, v: t.ihWhen }, { k: t.kPrice, v: t.ihPrice }],
+          incTitle: t.includesTitle, includes: t.ihInc, cta: t.enrollCta, signUp: signupFor('ih') },
+        { slot: 'v3-prog-en2', src: 'assets/flyer-ingles.jpeg', fit: 'contain', name: t.enName, sub: t.enSub, desc: t.enDesc, ...status.soon,
+          facts: [{ k: t.kDuration, v: t.enDuration }, { k: t.kWhen, v: t.enWhen }, { k: t.kPrice, v: t.enPrice }, { k: t.kNext, v: t.datesSoon }],
+          incTitle: t.enIncTitle, includes: t.enInc, cta: t.waitlist, signUp: signupFor('en') },
+        { slot: 'v3-prog-pm2', src: 'assets/flyer-powermoms.jpeg', fit: 'contain', name: 'Powermoms di Amor', sub: t.pmSub, desc: t.pmDesc, ...status.soon,
+          facts: [{ k: t.kFor, v: t.pmFor }, { k: t.kWhen, v: t.pmWhen }, { k: t.kPartner, v: 'Colours of our Heart · Wilga Zibel' }, { k: t.kNext, v: t.datesSoon }],
+          incTitle: t.pmIncTitle, includes: t.pmInc, cta: t.waitlist, signUp: signupFor('pm') }
+      ],
+      programOptions: [{ v: 'ih', label: 'Impulso Hubenil' }, { v: 'en', label: t.enName }, { v: 'pm', label: 'Powermoms di Amor' }],
+      signupProgram: s.signupProgram,
+      onSignupProgram: e => this.setState({ signupProgram: e.target.value }),
+      roomAmenities: t.amen,
+      studentOptions: studentOpts.map(([k, label, n]) => ({ label, amount: awg(n), pick: () => this.setState({ sponsorChoice: k }), border: s.sponsorChoice === k ? '2px solid ' + TEAL : '1px solid #E3E6E2' })),
+      projectOptions: projOpts.map(([k, label]) => ({ label, pick: () => this.setState({ sponsorChoice: k }),
+        border: s.sponsorChoice === k ? '1px solid ' + TEAL : '1px solid #CBD3D0', bg: s.sponsorChoice === k ? '#EEF5F4' : '#FFFFFF', fg: s.sponsorChoice === k ? TEAL : INK })),
+      sponsorSummary: t.selected + ': ' + choiceLabel,
+      freqOptions: [['once', t.once], ['monthly', t.monthly]].map(([k, label]) => ({ label, pick: () => this.setState({ freq: k }), bg: s.freq === k ? '#FFFFFF' : 'transparent', shadow: s.freq === k ? '0 1px 3px rgba(13,43,46,0.12)' : 'none' })),
+      amountOptions: [25, 50, 100, 250].map(a => ({ label: awg(a), pick: () => this.setState({ amount: a }),
+        border: s.amount === a ? '1px solid ' + TEAL : '1px solid #CBD3D0', bg: s.amount === a ? '#EEF5F4' : '#FFFFFF', fg: s.amount === a ? TEAL : INK })),
+      donateCta: t.donateBtn + ' ' + awg(s.amount) + (s.freq === 'monthly' ? ' ' + t.perMonth : ''),
+      donate: () => alert('Payment link to be connected.'),
+      roles: t.roles.map((label, i) => ({ label, pick: () => this.setState({ role: i }),
+        border: s.role === i ? '1px solid ' + TEAL : '1px solid #CBD3D0', bg: s.role === i ? '#EEF5F4' : '#FFFFFF', fg: s.role === i ? TEAL : INK })),
+      contactRows: [
+        { k: t.kAddress, v: 'Washington 57-F, Noord, Aruba' },
+        { k: t.kLandmark, v: t.landmark },
+        { k: t.kPhone, v: '560-8648' },
+        { k: t.kSocial, v: '@sibarifoundation' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

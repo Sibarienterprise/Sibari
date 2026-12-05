@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;600;700&display=swap">
+</helmet>
+<div style="display:flex;flex-direction:{{ dir }};align-items:center;gap:{{ gap }};font-family:'Fira Sans',system-ui,sans-serif">
+<svg viewBox="110 52 430 320" style="height:{{ markH }};width:auto;display:block;flex-shrink:0" aria-label="Sibari Foundation mark">
+<polygon points="250,80 116,166 324,306 152,166" fill="{{ gold }}"></polygon>
+<polygon points="270,82 410,60 530,168 298,368 502,170 396,80" fill="{{ gold }}"></polygon>
+<polygon points="290,100 355,100 452,165 322,300 192,165" fill="{{ gem }}"></polygon>
+<g stroke="{{ cut }}" stroke-width="7" stroke-linecap="butt" fill="none">
+<line x1="192" y1="165" x2="452" y2="165"></line>
+<line x1="292" y1="100" x2="254" y2="165"></line>
+<line x1="353" y1="100" x2="391" y2="165"></line>
+<polyline points="254,165 322,286 391,165"></polyline>
+</g>
+</svg>
+<sc-if value="{{ showWordmark }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;align-items:{{ textAlign }};line-height:0.92">
+<span style="font-weight:700;letter-spacing:-0.01em;color:{{ ink }};font-size:{{ wordSize }}">Sibari</span>
+<span style="font-weight:300;letter-spacing:0.01em;color:{{ gold }};font-size:{{ subSize }}">Foundation</span>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:420,&quot;height&quot;:420},&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;stacked&quot;,&quot;horizontal&quot;],&quot;default&quot;:&quot;stacked&quot;,&quot;tsType&quot;:&quot;'stacked'|'horizontal'&quot;},&quot;markHeight&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:140,&quot;min&quot;:24,&quot;max&quot;:400,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;tone&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;color&quot;,&quot;light&quot;],&quot;default&quot;:&quot;color&quot;,&quot;tsType&quot;:&quot;'color'|'light'&quot;},&quot;background&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FAF6EF&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showWordmark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const stacked = (this.props.layout ?? 'stacked') === 'stacked';
+    const h = this.props.markHeight ?? 140;
+    const light = (this.props.tone ?? 'color') === 'light';
+    return {
+      dir: stacked ? 'column' : 'row',
+      gap: Math.round(h * (stacked ? 0.06 : 0.14)) + 'px',
+      markH: h + 'px',
+      wordSize: Math.round(h * (stacked ? 0.62 : 0.5)) + 'px',
+      subSize: Math.round(h * (stacked ? 0.42 : 0.3)) + 'px',
+      textAlign: stacked ? 'center' : 'flex-start',
+      ink: light ? '#FFFFFF' : '#0E7F88',
+      gem: light ? '#2BA7B0' : '#0E7F88',
+      gold: light ? '#E0A13E' : '#B8750F',
+      cut: this.props.background ?? (light ? '#082F33' : '#FAF6EF'),
+      showWordmark: this.props.showWordmark ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>
