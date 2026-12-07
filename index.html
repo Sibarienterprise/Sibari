@@ -50,7 +50,7 @@ input,select,textarea,button{font-family:inherit}
 </nav>
 <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
 <div style="display:flex;align-items:center;gap:2px;font-size:13px;font-weight:600" aria-label="Language">
-<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="4">
 <button onClick="{{ l.pick }}" title="{{ l.name }}" style="border:none;background:none;padding:6px 7px;font-weight:600;font-size:13px;letter-spacing:0.02em;cursor:pointer;color:{{ l.fg }};text-decoration:{{ l.deco }};text-underline-offset:5px;text-decoration-thickness:2px">{{ l.label }}</button>
 </sc-for>
 </div>
@@ -73,7 +73,7 @@ input,select,textarea,button{font-family:inherit}
 </sc-for>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:16px;border-top:1px solid #E3E6E2;flex-wrap:wrap">
 <div style="display:flex;gap:2px;background:#F1F3F0;padding:3px;border-radius:10px">
-<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="4">
 <button onClick="{{ l.pick }}" style="border:none;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;background:{{ l.bg }};color:{{ l.fg }};box-shadow:{{ l.shadow }}">{{ l.label }}</button>
 </sc-for>
 </div>
@@ -128,7 +128,7 @@ input,select,textarea,button{font-family:inherit}
 </div>
 <p style="font-size:17px;line-height:1.6;margin:0;color:#3A4A4C;text-wrap:pretty">{{ t.ihText }}</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-<sc-for list="{{ ihFacts }}" as="f" hint-placeholder-count="3">
+<sc-for list="{{ ihFacts }}" as="f" hint-placeholder-count="4">
 <div style="background:#FFFFFF;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px">
 <span style="font-size:13px;color:#5C6B6D">{{ f.k }}</span>
 <span style="font-size:16px;font-weight:600;line-height:1.3">{{ f.v }}</span>
@@ -240,7 +240,7 @@ input,select,textarea,button{font-family:inherit}
 <h1 style="font-weight:500;font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-0.02em;margin:0;text-wrap:balance">{{ t.progTitle }}</h1>
 <p style="font-size:clamp(17px,1.4vw,19px);line-height:1.6;margin:0;max-width:40em;color:#3A4A4C;text-wrap:pretty">{{ t.projectsIntro }}</p>
 </section>
-<sc-for list="{{ programs }}" as="p" hint-placeholder-count="3">
+<sc-for list="{{ programs }}" as="p" hint-placeholder-count="4">
 <section style="max-width:1200px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(20px,5vw,56px) 0">
 <div style="background:#FFFFFF;border:1px solid #E3E6E2;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
 <div style="position:relative;min-height:340px;background:#FFFFFF"><image-slot id="{{ p.slot }}" shape="rect" fit="{{ p.fit }}" src="{{ p.src }}" placeholder="{{ p.name }}"></image-slot></div>
@@ -252,7 +252,7 @@ input,select,textarea,button{font-family:inherit}
 </div>
 <p style="font-size:17px;line-height:1.6;margin:0;color:#3A4A4C;text-wrap:pretty">{{ p.desc }}</p>
 <div style="display:flex;flex-direction:column">
-<sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="3">
+<sc-for list="{{ p.facts }}" as="f" hint-placeholder-count="4">
 <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid #E3E6E2;font-size:16px;line-height:1.45">
 <span style="color:#5C6B6D">{{ f.k }}</span><span style="font-weight:500">{{ f.v }}</span>
 </div>
@@ -319,7 +319,7 @@ input,select,textarea,button{font-family:inherit}
 <form onSubmit="{{ submitSignup }}" style="display:flex;flex-direction:column;gap:12px">
 <label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fProgram }}
 <select value="{{ signupProgram }}" onChange="{{ onSignupProgram }}" style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E">
-<sc-for list="{{ programOptions }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+<sc-for list="{{ programOptions }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
 </select>
 </label>
 <label style="font-size:14px;font-weight:500;color:#3A4A4C;display:flex;flex-direction:column;gap:6px">{{ t.fName }}<input required style="width:100%;padding:12px 14px;border:1px solid #D5DBD8;border-radius:10px;background:#FFFFFF;font-size:16px;color:#0D2B2E"></label>
@@ -416,7 +416,7 @@ input,select,textarea,button{font-family:inherit}
 <section style="max-width:1200px;margin:0 auto;padding:clamp(32px,4vw,48px) clamp(20px,5vw,56px);display:flex;flex-direction:column;gap:20px">
 <h2 style="font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.2;margin:0">{{ t.sponsorStudentTitle }}</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
-<sc-for list="{{ studentOptions }}" as="o" hint-placeholder-count="3">
+<sc-for list="{{ studentOptions }}" as="o" hint-placeholder-count="4">
 <button onClick="{{ o.pick }}" style="text-align:left;background:#FFFFFF;border:{{ o.border }};border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px;cursor:pointer;color:#0D2B2E">
 <span style="font-size:16px;color:#5C6B6D">{{ o.label }}</span>
 <span style="font-size:34px;font-weight:500;letter-spacing:-0.02em">{{ o.amount }}</span>
@@ -561,7 +561,7 @@ input,select,textarea,button{font-family:inherit}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;initialPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;projects&quot;,&quot;room&quot;,&quot;about&quot;,&quot;support&quot;,&quot;contact&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;defaultLanguage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;pap&quot;,&quot;en&quot;,&quot;es&quot;],&quot;default&quot;:&quot;pap&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showAnnouncement&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;initialPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;projects&quot;,&quot;room&quot;,&quot;about&quot;,&quot;support&quot;,&quot;contact&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;defaultLanguage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;pap&quot;,&quot;en&quot;,&quot;es&quot;,&quot;nl&quot;],&quot;default&quot;:&quot;pap&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showAnnouncement&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 const SIBARI_T = {
   en: {
     capFootball: 'Free time: football', capRicky: 'Ricky with our students',
@@ -772,6 +772,76 @@ const SIBARI_T = {
     month1: 'Un mes', semester: 'Un semestre (5 meses)', year: 'Año escolar completo (10 meses)',
     general: 'Donde más se necesite',
     roles: ['Ayuda con tareas', 'Actividades', 'Eventos', 'Transporte']
+  },
+  nl: {
+    capFootball: 'Vrije tijd: voetbal', capRicky: 'Ricky met onze leerlingen',
+    navProjects: 'Projecten', navRoom: 'Vergaderruimte', navAbout: 'Over ons', navSupport: 'Steun ons', navContact: 'Contact', navHome: 'Home',
+    announce: 'Impulso Hubenil is open: huiswerkbegeleiding en vrije tijd voor jongeren van 12 tot 18 jaar.', announceCta: 'Schrijf je nu in',
+    sponsorBtn: 'Word sponsor',
+    heroTitle: 'Wij helpen Arubaanse jongeren en gezinnen vooruit.',
+    heroText: 'Wij zijn een lokale sociale onderneming in Noord. Ons huiswerkprogramma Impulso Hubenil loopt nu, en er komen meer projecten voor ouders, taalleerders en de gemeenschap.',
+    heroCta1: 'Schrijf een leerling in', heroCta2: 'Sponsor een leerling',
+    statusNow: 'Loopt nu', statusSoon: 'Binnenkort', statusFuture: 'In de toekomst', statusRoom: 'Te huur',
+    ihSub: 'Huiswerkbegeleiding en vrije tijd',
+    ihText: 'Elke schooldag komen leerlingen direct uit school naar onze ruimte in Noord. Ze krijgen hulp bij hun huiswerk, een goede lunch en tijd om te ontspannen en plezier te maken, in een veilige en positieve omgeving.',
+    includesTitle: 'Bij de prijs inbegrepen', enroll: 'Inschrijven', callUs: 'WhatsApp 560-8648',
+    galleryTitle: 'Een middag bij Sibari',
+    projectsTitle: 'Onze projecten', projectsIntro: 'Eén loopt al, er komen er meer. Elk project helpt mensen op Aruba hun volgende stap te zetten.',
+    progTitle: 'Projecten voor elke levensfase',
+    quote: 'Als maatschappelijk werker heb ik gezien hoe ver mensen komen als iemand in hen gelooft. Sibari is er zodat meer Arubaanse gezinnen die steun hebben en vooruit blijven gaan.',
+    founderRole: 'Oprichter · Maatschappelijk werker', aboutLink: 'Ons verhaal',
+    sponsorBandTitle: 'Met Afl. 500 krijgt één leerling een hele maand.',
+    sponsorBandText: 'Huiswerkhulp, vervoer, lunch en een veilige plek om te groeien. Bedrijven en gezinnen kunnen een leerling sponsoren voor een maand, een semester of een heel schooljaar.',
+    visitTitle: 'Kom langs', visitText: 'Washington 57-F, Noord, bij Papiamento Restaurant.', phoneLabel: 'Telefoon & WhatsApp', directions: 'Contact & route',
+    partnersTitle: 'Onze partners', partnerSlot: 'Uw logo hier',
+    cafeText: 'Onze volgende droom: een buurtcafé waar buren elkaar ontmoeten bij een goede kop koffie, en elke kop helpt onze programma’s te financieren. Wilt u helpen dit waar te maken?',
+    cafeCta: 'Word stichtende partner',
+    signupTitle: 'Schrijf je in of stel een vraag', signupText: 'Laat uw gegevens achter en wij bellen u terug. Liever nu meteen praten? Bel of WhatsApp 560-8648.',
+    signupThanks: 'Masha danki! Wij bellen u binnen drie werkdagen.',
+    fProgram: 'Project', fName: 'Naam', fPhone: 'Telefoon of WhatsApp', fMessageOpt: 'Bericht (optioneel)', fMessage: 'Bericht', fCompany: 'Bedrijf (optioneel)', send: 'Versturen',
+    roomKicker: 'Huur onze ruimte', roomTitle: 'Vergaderruimte',
+    roomText: 'Een lichte ruimte met airco in Noord voor vergaderingen, trainingen en workshops, beschikbaar buiten de uren van de huiswerkbegeleiding. Elke reservering helpt onze programma’s te financieren.',
+    roomIncluded: 'Wat is inbegrepen', roomRatesTitle: 'Tarief',
+    roomRatesText: 'Eten en drinken op aanvraag. Prijzen geldig voor 2026.',
+    roomFormTitle: 'Reservering aanvragen', fDate: 'Datum', fDuration: 'Duur', dHour: 'Per uur', dHalf: 'Halve dag', dFull: 'Hele dag', fPeople: 'Aantal personen',
+    roomThanks: 'Masha danki! Wij bevestigen de beschikbaarheid binnen één werkdag.',
+    aboutKicker: 'Over ons', meaningTitle: 'Wat Sibari betekent',
+    meaningText: 'Sibari komt uit de Arawakse taal en betekent “sterke rots”, iets stevigs waarop mensen kunnen bouwen. Dat willen wij zijn voor de gezinnen met wie we werken.',
+    founderTitle: 'Onze oprichter',
+    founderP1: 'Ricky Hoek is maatschappelijk werker en werkt al jaren samen met Arubaanse gezinnen. Hij zag jongeren met echt talent die werden tegengehouden door kleine dingen, zoals geen rustige plek om te studeren of niemand om hulp aan te vragen. Hij zag ook ouders die alles alleen probeerden te regelen.',
+    founderP2: 'Hij richtte Sibari Foundation op met één doel: Arubanen helpen vooruit te komen, samen met vrijwilligers, partners en sponsors.',
+    supKicker: 'Steun ons', supTitle: 'Sponsor een leerling, een project of ons toekomstige café.',
+    supText: 'Bedrijven en gezinnen op Aruba maken ons werk mogelijk. Kies wat u wilt steunen, wij houden u op de hoogte van wat uw steun oplevert.',
+    sponsorStudentTitle: 'Sponsor een leerling bij Impulso Hubenil', perStudent: 'per leerling',
+    otherSponsorTitle: 'Of steun een project', sponsorFormTitle: 'Neem contact op', selected: 'Gekozen',
+    sponsorThanks: 'Masha danki! Ricky neemt binnen twee werkdagen persoonlijk contact met u op.',
+    donateTitle: 'Doneer', donateText: 'Elke gift gaat rechtstreeks naar onze programma’s.', once: 'Eenmalig', monthly: 'Maandelijks', donateBtn: 'Doneer', perMonth: 'per maand',
+    volunteerTitle: 'Word vrijwilliger', volunteerText: 'Help met huiswerk, activiteiten of evenementen, zelfs een paar uur per maand maakt verschil.',
+    signMeUp: 'Meld mij aan', volunteerThanks: 'Masha danki! Wij nemen binnen een week contact met u op.',
+    contactTitle: 'Kom langs of neem contact op', msgTitle: 'Stuur een bericht', contactThanks: 'Masha danki, wij reageren snel.',
+    buildingHint: 'Zoek nummer 57-F met de twee boogramen.',
+    kAddress: 'Adres', kLandmark: 'Herkenningspunt', kPhone: 'Telefoon & WhatsApp', kSocial: 'Facebook & Instagram',
+    landmark: 'Bij Papiamento Restaurant',
+    footerPages: 'Pagina’s', footerVisit: 'Bezoek', footerFollow: 'Volg ons', founded: 'Opgericht door Ricky Hoek',
+    kFor: 'Voor', kWhen: 'Wanneer', kPrice: 'Prijs', kDuration: 'Duur', kNext: 'Volgende groep', kPartner: 'Partner',
+    ihFor: '12–18 jaar', ihWhen: 'Dagelijks, 14:00–18:00 uur', ihPrice: 'Afl. 500 per kind, per maand',
+    ihInc: ['Dagelijkse huiswerkbegeleiding', 'Vervoer vanaf school', 'Lunch en snack', 'Een veilige, positieve omgeving', 'Maandelijkse workshop', 'Vrije tijd om jezelf te ontwikkelen'],
+    enName: 'Engels voor beginners', enSub: 'Voor Spaanstaligen · 12 weken',
+    enDesc: 'Een basiscursus Engels vanaf nul. Bouw stap voor stap zelfvertrouwen op, twee avonden per week, met alle materialen inbegrepen.',
+    enDuration: '12 weken, twee keer per week', enWhen: '19:30–21:00 uur', enPrice: 'Afl. 625 · te betalen in 2 termijnen', datesSoon: 'Data volgen binnenkort',
+    enIncTitle: 'Wat is inbegrepen', enInc: ['Alle cursusmaterialen', 'Leer vanaf nul, stap voor stap', 'Kleine groep, beperkt aantal plaatsen'],
+    pmSub: 'Voor jonge moeders · met Colours of our Heart',
+    pmDesc: 'Een programma voor jonge moeders die samen met hun kind willen groeien en aan een mooie toekomst willen bouwen, want samen is het makkelijker.',
+    pmFor: 'Jonge moeders', pmWhen: '9:00–12:00 uur',
+    pmIncTitle: 'Je leert', pmInc: ['Jezelf kennen', 'Omgaan met je emoties', 'Gezonde relaties opbouwen', 'Timemanagement', 'Persoonlijke financiën', 'Effectief communiceren', 'Zorgen voor jezelf en je kind'],
+    roomName: 'Vergaderruimte', roomSub: 'Voor vergaderingen, trainingen en workshops',
+    cafeSub: 'Een buurtcafé',
+    enrollCta: 'Inschrijven', waitlist: 'Zet je op de wachtlijst',
+    amen: ['Een prettige ruimte met airco', 'Wifi', 'Tv-scherm voor presentaties', 'Grote vergadertafel', 'Eten en drinken op aanvraag'], perHour: 'per uur',
+    momsGalleryTitle: 'Workshops die we voor moeders hebben gehouden', momsGalleryText: 'Gezondheidsvoorlichting, workshops haar en make-up en groepssessies. Powermoms di Amor bouwt voort op dit begin.',
+    month1: 'Eén maand', semester: 'Eén semester (5 maanden)', year: 'Heel schooljaar (10 maanden)',
+    general: 'Waar het het meest nodig is',
+    roles: ['Huiswerkhulp', 'Activiteiten', 'Evenementen', 'Vervoer']
   }
 };
 
@@ -850,7 +920,7 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })),
       bar1: s.menuOpen ? 'translateY(7px) rotate(45deg)' : 'none', bar2: s.menuOpen ? 0 : 1, bar3: s.menuOpen ? 'translateY(-7px) rotate(-45deg)' : 'none',
       footerLinks: [['home', t.navHome], ...nav].map(([k, label]) => ({ label, go: () => this.go(k) })),
-      langs: [['en', 'EN', 'English'], ['pap', 'PAP', 'Papiamento'], ['es', 'ES', 'Español']].map(([k, label, name]) => ({
+      langs: [['en', 'EN', 'English'], ['pap', 'PAP', 'Papiamento'], ['es', 'ES', 'Español'], ['nl', 'NL', 'Nederlands']].map(([k, label, name]) => ({
         label, name, pick: () => this.setLang(k),
         deco: s.lang === k ? 'underline' : 'none', bg: s.lang === k ? '#FFFFFF' : 'transparent', fg: s.lang === k ? TEAL : '#7D8A8B', shadow: s.lang === k ? '0 1px 3px rgba(13,43,46,0.14)' : 'none'
       })),
