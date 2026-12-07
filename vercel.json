@@ -1,0 +1,6 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/:page(projects|room|about|support|internship|contact)", "destination": "/index.html" }
+  ]
+}

@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sibari Foundation</title>
-<meta name="description" content="Sibari Foundation">
+<meta name="description" content="Sibari Foundation helps young people and families in Aruba move forward: homework guidance, programs for parents, internships and a meeting room in Noord. Sponsor a student, volunteer or visit us.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sibari Foundation">
+<meta property="og:title" content="Sibari Foundation · Noord, Aruba">
+<meta property="og:description" content="Helping Aruban youth and families move forward. Sponsor a student, volunteer, do your internship or book our meeting room.">
+<meta property="og:url" content="https://www.sibarienterprises.com/">
+<meta property="og:image" content="https://www.sibarienterprises.com/assets/students-table-full.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script>
 window.__resources = {
   "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "./vendor/react.production.min.js",
@@ -990,6 +999,15 @@ const SIBARI_FORMS = {
 };
 // Google Maps location. For an exact pin, replace with the building's coordinates as 'latitude,longitude'.
 const MAP_QUERY = '12.561986,-70.037444'; // Washington 57-F, Noord
+// Each page has its own address (/support, /internship, ...) so posts and ads can link
+// straight to it, and ?lang=en|pap|es|nl opens the site in that language.
+const SIBARI_PAGES = ['projects', 'room', 'about', 'support', 'internship', 'contact'];
+function SIBARI_PAGE_FROM_URL() {
+  try { const seg = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase(); return SIBARI_PAGES.includes(seg) ? seg : null; } catch (e) { return null; }
+}
+function SIBARI_LANG_FROM_URL() {
+  try { const l = new URLSearchParams(location.search).get('lang'); return ['pap', 'en', 'es', 'nl'].includes(l) ? l : null; } catch (e) { return null; }
+}
 const FORM_NAMES = { signup: 'Project sign-up', room: 'Meeting room booking', sponsor: 'Sponsor', volunteer: 'Volunteer', intern: 'Internship application', contact: 'Contact message' };
 
 async function sibariSend(kind, formEl, extra, lang) {
@@ -1028,13 +1046,17 @@ async function sibariSend(kind, formEl, extra, lang) {
 
 class Component extends DCLogic {
   state = {
-    page: this.props.initialPage ?? 'home',
-    lang: (() => { try { return localStorage.getItem('sibari-lang') || null; } catch (e) { return null; } })() || (this.props.defaultLanguage ?? 'pap'),
+    page: SIBARI_PAGE_FROM_URL() || (this.props.initialPage ?? 'home'),
+    lang: SIBARI_LANG_FROM_URL() || (() => { try { return localStorage.getItem('sibari-lang') || null; } catch (e) { return null; } })() || (this.props.defaultLanguage ?? 'pap'),
     hero: 0, menuOpen: false, vw: (typeof window !== 'undefined' ? window.innerWidth : 1200), sponsorChoice: 'ih-1', freq: 'once', amount: 50, role: 0, signupProgram: 'ih',
     signupSent: false, sponsorSent: false, roomSent: false, contactSent: false, volunteerSent: false, internSent: false
   };
   go(page, anchor) {
     this.setState({ page, menuOpen: false });
+    try {
+      const path = page === 'home' ? '/' : '/' + page;
+      if (location.protocol.startsWith('http') && location.pathname !== path) history.pushState({ page }, '', path + location.search);
+    } catch (e) {}
     setTimeout(() => {
       try {
         const el = anchor && document.getElementById(anchor);
@@ -1042,11 +1064,15 @@ class Component extends DCLogic {
       } catch (e) {}
     }, 30);
   }
-  componentDidMount() { this.startHero(); this.onResize = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this.onResize); }
-  componentWillUnmount() { clearInterval(this.heroTimer); window.removeEventListener('resize', this.onResize); }
+  componentDidMount() { this.onPop = () => this.setState({ page: SIBARI_PAGE_FROM_URL() || 'home', menuOpen: false }); window.addEventListener('popstate', this.onPop); this.startHero(); this.onResize = () => this.setState({ vw: window.innerWidth }); window.addEventListener('resize', this.onResize); }
+  componentWillUnmount() { window.removeEventListener('popstate', this.onPop); clearInterval(this.heroTimer); window.removeEventListener('resize', this.onResize); }
   startHero() { clearInterval(this.heroTimer); this.heroTimer = setInterval(() => this.setState(s => ({ hero: (s.hero + 1) % 5 })), 5000); }
   heroGo(n) { this.setState({ hero: (n + 5) % 5 }); this.startHero(); }
-  setLang(lang) { this.setState({ lang }); try { localStorage.setItem('sibari-lang', lang); } catch (e) {} }
+  setLang(lang) {
+    this.setState({ lang });
+    try { localStorage.setItem('sibari-lang', lang); } catch (e) {}
+    try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search); } } catch (e) {}
+  }
   renderVals() {
     const s = this.state, p = s.page;
     const t = SIBARI_T[s.lang] || SIBARI_T.en;
