@@ -629,6 +629,18 @@ input,select,textarea,button{font-family:inherit}
 </sc-if>
 </div>
 </section>
+<section style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px) clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 style="font-weight:500;font-size:clamp(24px,2.6vw,30px);line-height:1.2;margin:0">{{ t.mapTitle }}</h2>
+<span style="font-size:16px;line-height:1.5;color:#5C6B6D">Washington 57-F, Noord, Aruba · {{ t.landmark }}</span>
+</div>
+<a href="{{ mapDirectionsUrl }}" target="_blank" rel="noopener" style="background:#0E7F88;color:#FFFFFF;padding:12px 20px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:16px;text-decoration:none">{{ t.mapDirections }}</a>
+</div>
+<div style="position:relative;width:100%;aspect-ratio:16/9;min-height:320px;max-height:520px;border-radius:16px;overflow:hidden;border:1px solid #E3E6E2;background:#EEF0EC">
+<iframe title="{{ t.mapTitle }}" src="{{ mapEmbedUrl }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+</div>
+</section>
 </div>
 </sc-if>
 
@@ -671,6 +683,7 @@ input,select,textarea,button{font-family:inherit}
 <script type="text/x-dc" data-dc-script data-props="{&quot;initialPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;projects&quot;,&quot;room&quot;,&quot;about&quot;,&quot;support&quot;,&quot;internship&quot;,&quot;contact&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;defaultLanguage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;pap&quot;,&quot;en&quot;,&quot;es&quot;,&quot;nl&quot;],&quot;default&quot;:&quot;pap&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showAnnouncement&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 const SIBARI_T = {
   en: {
+    mapTitle: 'Find us on the map', mapDirections: 'Get directions',
     formError: 'Sorry, your message could not be sent. Please try again or contact us directly:',
     navInternship: 'Internships', inKicker: 'Internships', inTitle: 'Do your internship at Sibari Foundation.', inText: 'Are you studying in Aruba in a social, educational, economic or hospitality programme? Gain hands-on experience in our community projects, from homework guidance to our programmes for parents. Fill in the form and we\'ll get in touch with you and your school.', inWhoTitle: 'Who can apply', inWhoText: 'Students at these schools and programmes in Aruba:', inFormTitle: 'Apply for an internship', inSchool: 'School or university and programme', inChoose: 'Choose your school or programme', inGrade: 'Grade or year of study', inGradePh: 'e.g. year 2', inAge: 'Age', inTransport: 'Do you have your own transportation?', inLicense: 'Do you have a driver\'s licence?', yes: 'Yes', no: 'No', inPeriod: 'Available internship period', inFrom: 'From', inTo: 'To', inTimeSlot: 'When can you do your internship?', inMorning: 'Morning', inAfternoon: 'Afternoon', inEvening: 'Evening', inDaysHours: 'Days and hours (optional)', inDaysPh: 'e.g. Mon–Thu, 2:00–6:00 PM', inSchoolContact: 'Contact person at your school or university', inSchoolContactText: 'So we can ask about the placement and the internship requirements.', inContactName: 'Name', inContactInfo: 'Email or phone', fEmail: 'Email (optional)', inExtra: 'Additional information or questions (optional)', inApply: 'Send application', inThanks: 'Masha danki! We\'ve received your application and will get in touch with you and your school soon.',
     capFootball: 'Free time: football', capRicky: 'Ricky with our students',
@@ -743,6 +756,7 @@ const SIBARI_T = {
     roles: ['Homework help', 'Activities', 'Events', 'Transport']
   },
   pap: {
+    mapTitle: 'Haya nos riba e mapa', mapDirections: 'Haya direccion',
     formError: 'Sorry, bo mensahe no por a wordo manda. Purba atrobe of tuma contacto directamente:',
     navInternship: 'Pasantia', inKicker: 'Pasantia', inTitle: 'Haci bo pasantia na Sibari Foundation.', inText: 'Bo ta studia na Aruba den un estudio social, educativo, economico of di hospitalidad? Gana experiencia practico den nos proyectonan pa comunidad, for di huiswerkbegeleiding te nos programanan pa mayornan. Yena e formulario y nos lo tuma contacto cu bo y cu bo scol.', inWhoTitle: 'Ken por aplica', inWhoText: 'Studiantenan di e scolnan y estudionan aki na Aruba:', inFormTitle: 'Aplica pa un pasantia', inSchool: 'Scol of universidad y estudio', inChoose: 'Scoge bo scol of estudio', inGrade: 'Klas of aña di estudio', inGradePh: 'por ehempel aña 2', inAge: 'Edad', inTransport: 'Bo tin bo mes transporte?', inLicense: 'Bo tin rijbewijs?', yes: 'Si', no: 'No', inPeriod: 'Periodo disponibel pa pasantia', inFrom: 'For di', inTo: 'Te', inTimeSlot: 'Ki ora bo por haci bo pasantia?', inMorning: 'Mainta', inAfternoon: 'Atardi', inEvening: 'Anochi', inDaysHours: 'Dianan y oranan (opcional)', inDaysPh: 'p.e. dialuna–diahuebs, 2:00–6:00 PM', inSchoolContact: 'Persona di contacto na bo scol of universidad', inSchoolContactText: 'Asina nos por pidi informacion tocante e colocacion y e requisitonan di pasantia.', inContactName: 'Nomber', inContactInfo: 'E-mail of telefon', fEmail: 'E-mail (opcional)', inExtra: 'Informacion adicional of pregunta (opcional)', inApply: 'Manda aplicacion', inThanks: 'Masha danki! Nos a ricibi bo aplicacion y lo tuma contacto cu bo y cu bo scol pronto.',
     capFootball: 'Tempo liber: futbol', capRicky: 'Ricky cu nos studiantenan',
@@ -815,6 +829,7 @@ const SIBARI_T = {
     roles: ['Yudansa cu huiswerk', 'Actividad', 'Evento', 'Transporte']
   },
   es: {
+    mapTitle: 'Encuéntranos en el mapa', mapDirections: 'Cómo llegar',
     formError: 'Lo sentimos, no se pudo enviar tu mensaje. Inténtalo de nuevo o contáctanos directamente:',
     navInternship: 'Pasantías', inKicker: 'Pasantías', inTitle: 'Haz tu pasantía en Sibari Foundation.', inText: '¿Estudias en Aruba una carrera social, educativa, económica o de hospitalidad? Gana experiencia práctica en nuestros proyectos comunitarios, desde el apoyo con las tareas hasta nuestros programas para padres. Llena el formulario y nos pondremos en contacto contigo y con tu escuela.', inWhoTitle: '¿Quién puede aplicar?', inWhoText: 'Estudiantes de estas escuelas y carreras en Aruba:', inFormTitle: 'Solicita una pasantía', inSchool: 'Escuela o universidad y carrera', inChoose: 'Elige tu escuela o carrera', inGrade: 'Grado o año de estudio', inGradePh: 'por ejemplo, 2.º año', inAge: 'Edad', inTransport: '¿Tienes transporte propio?', inLicense: '¿Tienes licencia de conducir?', yes: 'Sí', no: 'No', inPeriod: 'Período disponible para la pasantía', inFrom: 'Desde', inTo: 'Hasta', inTimeSlot: '¿En qué horario puedes hacer tu pasantía?', inMorning: 'Mañana', inAfternoon: 'Tarde', inEvening: 'Noche', inDaysHours: 'Días y horas (opcional)', inDaysPh: 'p. ej. lun.–jue., 2:00–6:00 PM', inSchoolContact: 'Persona de contacto en tu escuela o universidad', inSchoolContactText: 'Así podemos pedir información sobre la colocación y los requisitos de la pasantía.', inContactName: 'Nombre', inContactInfo: 'Correo o teléfono', fEmail: 'Correo electrónico (opcional)', inExtra: 'Información adicional o preguntas (opcional)', inApply: 'Enviar solicitud', inThanks: '¡Masha danki! Recibimos tu solicitud y pronto nos pondremos en contacto contigo y con tu escuela.',
     capFootball: 'Tiempo libre: fútbol', capRicky: 'Ricky con nuestros estudiantes',
@@ -887,6 +902,7 @@ const SIBARI_T = {
     roles: ['Ayuda con tareas', 'Actividades', 'Eventos', 'Transporte']
   },
   nl: {
+    mapTitle: 'Vind ons op de kaart', mapDirections: 'Routebeschrijving',
     formError: 'Sorry, je bericht kon niet worden verzonden. Probeer het opnieuw of neem direct contact op:',
     navInternship: 'Stage', inKicker: 'Stage', inTitle: 'Loop stage bij Sibari Foundation.', inText: 'Studeer je op Aruba aan een sociale, onderwijskundige, economische of hospitality-opleiding? Doe praktijkervaring op in onze gemeenschapsprojecten, van huiswerkbegeleiding tot onze programma’s voor ouders. Vul het formulier in en wij nemen contact op met jou en je school.', inWhoTitle: 'Wie kan zich aanmelden', inWhoText: 'Studenten van deze scholen en opleidingen op Aruba:', inFormTitle: 'Meld je aan voor een stage', inSchool: 'School of universiteit en opleiding', inChoose: 'Kies je school of opleiding', inGrade: 'Klas of studiejaar', inGradePh: 'bijv. jaar 2', inAge: 'Leeftijd', inTransport: 'Heb je eigen vervoer?', inLicense: 'Heb je een rijbewijs?', yes: 'Ja', no: 'Nee', inPeriod: 'Beschikbare stageperiode', inFrom: 'Van', inTo: 'Tot en met', inTimeSlot: 'Wanneer kun je stage lopen?', inMorning: 'Ochtend', inAfternoon: 'Middag', inEvening: 'Avond', inDaysHours: 'Dagen en tijden (optioneel)', inDaysPh: 'bijv. ma–do, 14:00–18:00 uur', inSchoolContact: 'Contactpersoon van je school of universiteit', inSchoolContactText: 'Zo kunnen wij informatie opvragen over de plaatsing en de stage-eisen.', inContactName: 'Naam', inContactInfo: 'E-mail of telefoon', fEmail: 'E-mail (optioneel)', inExtra: 'Aanvullende informatie of vragen (optioneel)', inApply: 'Aanmelding versturen', inThanks: 'Masha danki! We hebben je aanmelding ontvangen en nemen binnenkort contact op met jou en je school.',
     capFootball: 'Vrije tijd: voetbal', capRicky: 'Ricky met onze leerlingen',
@@ -972,6 +988,8 @@ const SIBARI_FORMS = {
   whatsappPhone: '+2975608648',
   callmebotApiKey: ''
 };
+// Google Maps location. For an exact pin, replace with the building's coordinates as 'latitude,longitude'.
+const MAP_QUERY = 'Washington 57-F, Noord, Aruba';
 const FORM_NAMES = { signup: 'Project sign-up', room: 'Meeting room booking', sponsor: 'Sponsor', volunteer: 'Volunteer', intern: 'Internship application', contact: 'Contact message' };
 
 async function sibariSend(kind, formEl, extra, lang) {
@@ -1093,6 +1111,8 @@ class Component extends DCLogic {
         { name: 'Universidad di Aruba', items: ['Faculty of Arts and Science: Social Work & Development', 'Faculty of Arts and Science: Organization, Governance and Management', "Faculty of Accounting, Finance and Marketing: Bachelor's in Economics", 'Faculty of Hospitality and Tourism Management'] },
         { name: 'FEPA', items: ['Pedagogisch Didactisch Getuigschrift (PDG)', 'Jongerencoach'] }
       ].map(g => ({ name: g.name, items: g.items.map(label => ({ label })) })),
+      mapEmbedUrl: 'https://www.google.com/maps?q=' + encodeURIComponent(MAP_QUERY) + '&hl=' + ({ pap: 'nl', en: 'en', es: 'es', nl: 'nl' }[s.lang] || 'en') + '&z=17&output=embed',
+      mapDirectionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(MAP_QUERY),
       showAnnouncement: this.props.showAnnouncement ?? true,
       isHome: p === 'home', isProjects: p === 'projects', isRoom: p === 'room', isAbout: p === 'about', isSupport: p === 'support', isContact: p === 'contact', isInternship: p === 'internship',
       goHome: () => this.go('home'), goSupport: () => this.go('support'), goContact: () => this.go('contact'), goAbout: () => this.go('about'),
